@@ -613,7 +613,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
-const IMGS=['img/faq.jpg','img/emo2.jpg','img/twin.jpg','img/living_en.jpg','img/route.jpg','img/game3.jpg','img/gc_home_en.jpg','img/silent.jpg','img/ali_portrait.jpg'];
+const IMGS=['img/faq.jpg','img/emo2.jpg','img/twin.jpg','img/living_en.jpg','img/gc_map_en.jpg','img/game3.jpg','img/route.jpg','img/silent.jpg','img/ali_portrait.jpg'];
 const ALL_IMGS=['img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_silent.jpg','img/cover_faq.jpg','img/cover_game.jpg','img/twin_heat.jpg','img/game1.jpg','img/game4.jpg','img/game5.jpg'];
 const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
