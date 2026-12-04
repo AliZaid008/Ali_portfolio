@@ -431,25 +431,6 @@ a.win:hover img{transform:scale(1.02)}
   <p class="pk">Organised by the Iraqi Al-Amal Association and Green Bytes Club, part of the Enhancing Democracy in Iraq project, supported by Norwegian People’s Aid, with the Green Space Organization, Start Hub and hub200.</p>
 </div></template>
 
-<template id="t-route"><div class="pg">
-  <p class="pk">Data Structures course and research, November 2026</p>
-  <h2 class="ph">Baghdad Route Finder</h2>
-  <p class="pl">The real streets of central Baghdad as a graph. Pick two places, or search 710 hospitals, schools and police stations, and watch five algorithms I wrote by hand race to find the fastest route, respecting every one-way street. Then I turned it into a research study on re-routing when roads close.</p>
-  <div class="win" style="margin-bottom:20px"><div class="wb"><i></i><i></i><i></i><span>Baghdad Route Finder · Yarmouk Emergency Hospital to Saint Raphael Hospital</span></div><img src="img/route.jpg" alt="The route finder drawing a 10.2 km route between two hospitals in Baghdad, found by Bidirectional Dijkstra in 7.9 ms" width="1280" height="720" loading="eager"></div>
-  <div class="facts"><div><b class="or">14,539</b><span>junctions in the graph</span></div><div><b>37,358</b><span>roads, one-way streets kept</span></div><div><b>5</b><span>algorithms, written by hand</span></div><div><b>2.64 ms</b><span>median route in the study, Bidirectional Dijkstra</span></div></div>
-  <div class="g2 crop">
-    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Which algorithm is best?</span></div><img src="img/route_compare.jpg" alt="Comparison of the five algorithms on the same trip: time, memory, roads explored and route length" width="1280" height="720" loading="eager"></div>
-    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Research · a road closes, the route re-plans</span></div><img src="img/route_closure.jpg" alt="A road closure on the current route and the re-planned route on the Baghdad network" width="1240" height="1080" loading="eager"></div>
-  </div>
-  <div class="cols3">
-    <div><h4>Route, compare, meet up</h4><ul><li>A to B with a live search animation and a car that drives it</li><li>All five algorithms side by side: time, memory, roads explored</li><li>The fairest meeting point for up to five friends</li></ul></div>
-    <div><h4>Five algorithms</h4><ul><li>Bidirectional Dijkstra and Dijkstra on min-heaps</li><li>Bellman-Ford, used automatically for negative weights</li><li>BFS and DFS, to show why weights matter</li></ul></div>
-    <div><h4>A research study</h4><ul><li>Reuse-first re-routing: re-plan only when a closure can change the route</li><li>About four times faster than recomputing over 10 closures</li><li>1,000 queries per network, paired statistical tests</li></ul></div>
-  </div>
-  <div class="chips"><span>Python</span><span>Flask</span><span>Leaflet</span><span>OpenStreetMap</span><span>osmnx</span><span>Graphs</span><span>Arabic and English</span></div>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/Baghdad-Route-Finder" target="_blank" rel="noopener">Code and research on GitHub ↗</a></div>
-</div></template>
-
 <template id="t-emo"><div class="pg">
   <p class="pk"><b>100 / 100</b> in the university round, NURAI 2026</p>
   <h2 class="ph">EmoBridge</h2>
@@ -581,7 +562,6 @@ a.win:hover img{transform:scale(1.02)}
     <div><h3>Projects</h3><div class="jumps">
       <button type="button" data-go="green">Green Code <small>1st place</small></button>
       <button type="button" data-go="emo">EmoBridge <small>100 / 100</small></button>
-      <button type="button" data-go="route">Baghdad Route Finder <small>Graphs and research</small></button>
       <button type="button" data-go="twin">Baghdad Digital Twin</button>
       <button type="button" data-go="living">Living Building</button>
       <button type="button" data-go="silent">SilentVoice</button>
@@ -633,8 +613,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
-const IMGS=['img/faq.jpg','img/route.jpg','img/emo2.jpg','img/twin.jpg','img/living_en.jpg','img/gc_map_en.jpg','img/game3.jpg','img/gc_home_en.jpg','img/silent.jpg','img/ali_portrait.jpg'];
-const ALL_IMGS=['img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_silent.jpg','img/cover_faq.jpg','img/cover_game.jpg','img/twin_heat.jpg','img/game1.jpg','img/game4.jpg','img/game5.jpg'];
+const IMGS=['img/faq.jpg','img/emo2.jpg','img/twin.jpg','img/living_en.jpg','img/route.jpg','img/game3.jpg','img/gc_home_en.jpg','img/silent.jpg','img/ali_portrait.jpg'];
+const ALL_IMGS=['img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_silent.jpg','img/cover_faq.jpg','img/cover_game.jpg','img/twin_heat.jpg','img/game1.jpg','img/game4.jpg','img/game5.jpg'];
 const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
 const ready=Promise.race([Promise.all(IMGS.map(src=>{const i=new Image();i.src=src;return Promise.race([i.decode().catch(()=>{}),sleep(5000)]).then(onLoad)})),sleep(6000).then(()=>{loaded=IMGS.length})]);
@@ -683,35 +663,33 @@ async function erase(el,{speed=34,live=()=>true}={}){const chs=[...el.querySelec
 const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',r:0,c:0},
  {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',r:0,c:1},
- {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',r:0,c:2},
- {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:3},
- {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',r:0,c:4},
- {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',r:0,c:5},
- {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:.5},
- {id:'silent',t:'SilentVoice',s:'Vision and NLP',img:'img/cover_silent.jpg',r:1,c:1.5},
- {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:2.5},
- {id:'faq',t:'College of AI Guide',s:'Team project',img:'img/cover_faq.jpg',r:1,c:3.5},
- {id:'game',t:'Retro Platformer',s:'5-level game',img:'img/cover_game.jpg',r:1,c:4.5}
+ {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:2},
+ {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',r:0,c:3},
+ {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',r:0,c:4},
+ {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:0},
+ {id:'silent',t:'SilentVoice',s:'Vision and NLP',img:'img/cover_silent.jpg',r:1,c:1},
+ {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:2},
+ {id:'faq',t:'College of AI Guide',s:'Team project',img:'img/cover_faq.jpg',r:1,c:3},
+ {id:'game',t:'Retro Platformer',s:'5-level game',img:'img/cover_game.jpg',r:1,c:4}
 ];
-const CC=2.5;
 
 /* ---------- home: a curved wall of cards (desktop) or a swipe stack (phone) ---------- */
 const home=$('#home'),space=$('#space'),cam=$('#cam'),dots=$('#dots'),dim=$('#dim');
 let stack=W<760,cards=[],active=0,G={};
 function faceHTML(c){if(c.aura)return `<div class="face aura"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="txt"><em>Contact</em><b>Let’s talk</b><span>alizaid2008c@gmail.com <u>↗</u></span></div></div>`;if(c.txt)return `<div class="face ${c.orange?'orange':'dark'}"><div class="txt"><b>${c.txt[0]}</b><span>${c.txt[1]}</span></div></div>`;
  return `<div class="face${c.photo?' photo':''}"><img src="${c.img}" alt="" decoding="async"${c.pos?` style="object-position:${c.pos}"`:''}></div>`}
-function geom(){const rows=2;const cw=Math.round(Math.max(220,Math.min(540,W*.45,((H-240)/2-70)*1.6))),ch=cw*10/16,R=Math.max(1000,W),step=(cw+40)/R*180/Math.PI,rowH=ch+80;G={rows,cw,ch,R,step,rowH,max:step*2.1}}
+function geom(){const rows=2;const cw=Math.round(Math.max(220,Math.min(540,W*.45,((H-240)/2-70)*1.6))),ch=cw*10/16,R=Math.max(1000,W),step=(cw+40)/R*180/Math.PI,rowH=ch+80;G={rows,cw,ch,R,step,rowH,max:step*1.6}}
 function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=CARDS.filter(c=>stack?!c.x:c.r<(G.rows||2)).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
   const w=stack?Math.min(W*.74,330):G.cw;b.style.setProperty('--w',w+'px');b.style.setProperty('--fdl',(-i*.7)+'s');
   b.innerHTML=`<div class="fl">${faceHTML(c)}<div class="lab"><span>${c.t}</span><small>${c.s}</small></div></div>`;
   b.addEventListener('click',()=>{if(stack&&i!==active){setActive(i);return}openPage(i)});
   b.addEventListener('pointerenter',()=>{if(!stack)sfx.hover()});
-  b.addEventListener('focus',()=>{if(stack)setActive(i);else C.toff=Math.max(-G.max,Math.min(G.max,(c.c-CC)*G.step))});
+  b.addEventListener('focus',()=>{if(stack)setActive(i);else C.toff=Math.max(-G.max,Math.min(G.max,(c.c-2)*G.step))});
   cam.appendChild(b);if(stack)dots.appendChild(document.createElement('i'));return{el:b,c,w}});
  place()}
 function place(){cards.forEach((k,i)=>{const {c,w}=k,h=w*10/16;
   if(stack){const o=i-active,ao=Math.abs(o);k.el.style.transition='transform .6s cubic-bezier(.23,1,.32,1),opacity .4s';k.el.style.transform=`translate3d(${-w/2+o*W*.58}px,${-h/2-30}px,${-ao*220}px) rotateY(${-o*32}deg)`;k.el.style.opacity=ao>2?0:1;k.el.style.zIndex=10-ao;k.el.classList.toggle('act',o===0)}
-  else{const th=-(c.c-CC)*G.step,y=(c.r-(G.rows-1)/2)*G.rowH-h/2+8;k.el.style.transition='';k.el.style.transform=`rotateY(${th}deg) translateZ(${-G.R}px) translate3d(${-w/2}px,${y}px,0)`;k.el.style.opacity=1;k.el.style.zIndex='';k.el.classList.remove('act')}});
+  else{const th=-(c.c-2)*G.step,y=(c.r-(G.rows-1)/2)*G.rowH-h/2+8;k.el.style.transition='';k.el.style.transform=`rotateY(${th}deg) translateZ(${-G.R}px) translate3d(${-w/2}px,${y}px,0)`;k.el.style.opacity=1;k.el.style.zIndex='';k.el.classList.remove('act')}});
  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===active))}
 function setActive(i){i=(i+cards.length)%cards.length;if(i===active)return;active=i;sfx.key('');place()}
 $('#sPrev').addEventListener('click',()=>setActive(active-1));$('#sNext').addEventListener('click',()=>setActive(active+1));
@@ -731,7 +709,7 @@ requestAnimationFrame(loop);
 function paintHint(){return;$('#hint').textContent=stack?'Swipe or use the arrows · tap the front card to open':'Drag or scroll to turn the wall · click any card'}
 function showHome(fromIntro){home.classList.add('on');stack=W<760;home.classList.toggle('stackmode',stack);paintHint();build();camOn=true;C.off=C.toff=0;
  if(reduce)return;
- const order=cards.map((k,i)=>[i,stack?Math.abs(i-active):Math.abs(k.c.c-CC)+k.c.r*.5]).sort((a,b)=>a[1]-b[1]);
+ const order=cards.map((k,i)=>[i,stack?Math.abs(i-active):Math.abs(k.c.c-2)+k.c.r*.5]).sort((a,b)=>a[1]-b[1]);
  order.forEach(([i],n)=>{const fl=cards[i].el.querySelector('.fl');fl.animate([{transform:'translate3d(0,40px,-1400px) rotateX(25deg)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration:1100,delay:60+n*65,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});
  if(!stack)cam.animate([{transform:`translateZ(${G.R}px) rotateY(${-G.step*2}deg)`},{transform:`translateZ(${G.R}px) rotateY(0deg)`}],{duration:1600,easing:'cubic-bezier(.16,1,.3,1)'});
  for(let n=0;n<5;n++)setTimeout(()=>sfx.key(n%2?'space':''),120+n*130);
