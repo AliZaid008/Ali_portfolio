@@ -679,7 +679,7 @@ let stack=W<760,cards=[],active=0,G={};
 function faceHTML(c){if(c.aura)return `<div class="face aura"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="txt"><em>Contact</em><b>Let’s talk</b><span>alizaid2008c@gmail.com <u>↗</u></span></div></div>`;if(c.txt)return `<div class="face ${c.orange?'orange':'dark'}"><div class="txt"><b>${c.txt[0]}</b><span>${c.txt[1]}</span></div></div>`;
  return `<div class="face${c.photo?' photo':''}"><img src="${c.img}" alt="" decoding="async"${c.pos?` style="object-position:${c.pos}"`:''}></div>`}
 function geom(){const rows=2;const cw=Math.round(Math.max(220,Math.min(540,W*.45,((H-240)/2-70)*1.6))),ch=cw*10/16,R=Math.max(1000,W),step=(cw+40)/R*180/Math.PI,rowH=ch+80;G={rows,cw,ch,R,step,rowH,max:step*1.6}}
-function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=CARDS.filter(c=>stack?!c.x:c.r<(G.rows||2)).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
+function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id!=='about'&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
   const w=stack?Math.min(W*.74,330):G.cw;b.style.setProperty('--w',w+'px');b.style.setProperty('--fdl',(-i*.7)+'s');
   b.innerHTML=`<div class="fl">${faceHTML(c)}<div class="lab"><span>${c.t}</span><small>${c.s}</small></div></div>`;
   b.addEventListener('click',()=>{if(stack&&i!==active){setActive(i);return}openPage(i)});
@@ -730,12 +730,19 @@ async function openPage(i){if(busy||openIdx>=0)return;busy=true;openIdx=i;const 
   await page.animate([{transform:`translate(${r.left}px,${r.top}px) scale(${r.width/W},${r.height/H})`,borderRadius:'60px'},{transform:'none',borderRadius:'0px'}],{duration:720,easing:'cubic-bezier(.76,0,.24,1)'}).finished.catch(()=>{});clearTimeout(safe);
   pCover.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'}).onfinish=()=>{pCover.style.opacity=0}}
  pg.classList.add('in');$('#pClose').focus({preventScroll:true});busy=false}
+function clearDim(){dim.getAnimations().forEach(a=>a.cancel());dim.style.opacity=''}
 async function closePage(){if(busy||openIdx<0)return;busy=true;const i=openIdx;sfx.close();
- if(!reduce){page.scrollTo({top:0});pCover.getAnimations().forEach(a=>a.cancel());await pCover.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'}).finished;
+ try{if(!reduce){page.scrollTo({top:0});pCover.getAnimations().forEach(a=>a.cancel());await pCover.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'}).finished;
   const r=rectOf(i);dim.getAnimations().forEach(a=>a.cancel());dim.animate([{opacity:1},{opacity:0}],{duration:600});
   await page.animate([{transform:'none',borderRadius:'0px'},{transform:`translate(${r.left}px,${r.top}px) scale(${r.width/W},${r.height/H})`,borderRadius:'60px'}],{duration:640,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'}).finished;
-  page.getAnimations().forEach(a=>a.cancel());pCover.getAnimations().forEach(a=>a.cancel())}
- page.classList.remove('on');pCover.style.opacity=0;pBody.innerHTML='';openIdx=-1;busy=false;cards[i].el.focus({preventScroll:true});sfx.tick(900,.06)}
+  page.getAnimations().forEach(a=>a.cancel());pCover.getAnimations().forEach(a=>a.cancel())}}catch(_){}
+ page.getAnimations().forEach(a=>a.cancel());pCover.getAnimations().forEach(a=>a.cancel());
+ page.classList.remove('on');pCover.style.opacity=0;pBody.innerHTML='';openIdx=-1;busy=false;clearDim();
+ setTimeout(()=>{if(!page.classList.contains('on'))clearDim()},700);
+ if(cards[i])cards[i].el.focus({preventScroll:true});sfx.tick(900,.06)}
+/* safety net: a tap on the wall while no page is open never leaves the screen dim */
+home.addEventListener('pointerdown',()=>{if(!page.classList.contains('on')&&!busy)clearDim()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!page.classList.contains('on')&&!busy)clearDim()});
 /* jump from one page to another without going back to the wall */
 function jump(id){const i=cards.findIndex(k=>k.c.id===id&&!k.c.x);if(i<0||busy)return;openIdx=i;sfx.whoosh(.35,true,.14);
  pBody.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px)'}],{duration:180}).onfinish=()=>{fill(cards[i].c);const pg=pBody.querySelector('.pg');if(pg)pg.classList.add('in')}}
