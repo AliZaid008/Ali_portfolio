@@ -240,7 +240,7 @@ a.win:hover img{transform:scale(1.02)}
 @media(max-width:600px){.mails>div{grid-template-columns:minmax(0,1fr) auto}.mails span{grid-column:1/-1}.g3{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#grain,#gate .enter{animation:none}}
 
-.mark{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);z-index:1;text-align:center;font-size:clamp(90px,15vw,260px);font-weight:600;letter-spacing:-.06em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,140,80,.10);pointer-events:none;user-select:none}
+.mark{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);z-index:1;text-align:center;font-size:clamp(90px,15vw,260px);font-weight:600;letter-spacing:-.06em;line-height:.8;white-space:nowrap;color:#fff;filter:url(#markOutline);pointer-events:none;user-select:none}
 .tick{position:absolute;left:0;right:0;bottom:66px;z-index:3;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .tick .tr{display:flex;width:max-content;align-items:center;gap:22px;animation:tick 60s linear infinite;font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
 .tick .tr b{color:var(--or);font-weight:400;font-size:10px}
@@ -401,7 +401,7 @@ a.win:hover img{transform:scale(1.02)}
     <button class="tool" id="replay" type="button" aria-label="Replay intro" title="Replay intro" style="width:40px;padding:0;justify-content:center;font-size:18px">↺</button>
   </div>
   <div class="space" id="space"><div class="cam" id="cam"></div></div>
-  <div class="mark" aria-hidden="true">Ali Hamandi</div><div class="tick" aria-hidden="true"><div class="tr"></div></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="markOutline" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grow"/><feComposite in="grow" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="rgb(255,140,80)" flood-opacity=".14"/><feComposite in2="edge" operator="in"/></filter></svg><div class="mark" aria-hidden="true">Ali Hamandi</div><div class="tick" aria-hidden="true"><div class="tr"></div></div>
   <div id="dim"></div><div id="spot"></div><div class="grain" style="opacity:.045"></div>
   <div class="snav"><button type="button" id="sPrev" aria-label="Previous card">‹</button><div class="dots" id="dots"></div><button type="button" id="sNext" aria-label="Next card">›</button></div>
 </main>
