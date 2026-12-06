@@ -349,6 +349,17 @@ a.win:hover img{transform:scale(1.02)}
 .lite .floor,.lite .grain,.lite #grain{animation:none}
 .lite .rays{display:none}
 .lite .card .fl{animation:none}
+
+/* live badge on the wall, quiet card for smaller work */
+.card.live .face{position:relative}
+.card.live .face:after{content:"● Live";position:absolute;top:10px;right:10px;z-index:3;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:rgba(10,10,9,.74);color:#7dff9b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.face.quietface{background:#121211;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.face.quietface .txt b{color:#a9a79f;font-size:calc(var(--w) * .09);font-weight:500;letter-spacing:-.02em}
+.face.quietface .txt span{color:#77756e;font-size:calc(var(--w) * .045)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-bottom:40px}
+.mrow h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 10px}
+.mrow p{line-height:1.5;color:#cfcdc6}
+@media(max-width:760px){.mrow{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body>
@@ -451,6 +462,7 @@ a.win:hover img{transform:scale(1.02)}
     <div><h4>For the team</h4><ul><li>Every report reviewed before it goes live</li><li>Audit log and CSV export</li><li>Email and WhatsApp alerts</li></ul></div>
     <div><h4>Built to last</h4><ul><li>Ranks from Newcomer to Green Ambassador</li><li>Arabic and English, installs on phones</li><li>Node and SQLite or Supabase, tested API</li></ul></div>
   </div>
+  <div class="links" style="margin-bottom:24px"><a class="quiet" href="https://alizaid008.github.io/Green-Code/" target="_blank" rel="noopener">Open the live site ↗</a><a class="quiet" href="https://github.com/AliZaid008/Green-Code" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
   <p class="pk">Organised by the Iraqi Al-Amal Association and Green Bytes Club, part of the Enhancing Democracy in Iraq project, supported by Norwegian People’s Aid, with the Green Space Organization, Start Hub and hub200.</p>
 </div></template>
 
@@ -470,7 +482,7 @@ a.win:hover img{transform:scale(1.02)}
     <div><h4>A research study</h4><ul><li>Reuse-first re-routing: re-plan only when a closure can change the route</li><li>About four times faster than recomputing over 10 closures</li><li>1,000 queries per network, paired statistical tests</li></ul></div>
   </div>
   <div class="chips"><span>Python</span><span>Flask</span><span>Leaflet</span><span>OpenStreetMap</span><span>osmnx</span><span>Graphs</span><span>Arabic and English</span></div>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/Baghdad-Route-Finder" target="_blank" rel="noopener">Code and research on GitHub ↗</a></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/Baghdad-Route-Finder/" target="_blank" rel="noopener">Open the live app ↗</a><a class="quiet" href="https://github.com/AliZaid008/Baghdad-Route-Finder" target="_blank" rel="noopener">Code and research on GitHub ↗</a></div>
 </div></template>
 
 <template id="t-emo"><div class="pg">
@@ -484,7 +496,7 @@ a.win:hover img{transform:scale(1.02)}
     <div><h4>Calm for the child</h4><p>A PyQt5 screen of 320 × 480 with a sensory colour engine that avoids overstimulation.</p></div>
     <div><h4>Private by design</h4><p>OpenCV crops faces to 48 × 48 for a Keras CNN in TF Lite; SQLite keeps every session on the device.</p></div>
   </div>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/EmoBridge-Robot" target="_blank" rel="noopener">Robot code ↗</a><a class="quiet" href="https://github.com/AliZaid008/emobridge-project" target="_blank" rel="noopener">Website and model ↗</a></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/emobridge-project/" target="_blank" rel="noopener">Open the live site ↗</a><a class="quiet" href="https://github.com/AliZaid008/EmoBridge-Robot" target="_blank" rel="noopener">Robot code ↗</a><a class="quiet" href="https://github.com/AliZaid008/emobridge-project" target="_blank" rel="noopener">Website and model ↗</a></div>
 </div></template>
 
 <template id="t-twin"><div class="pg">
@@ -497,7 +509,7 @@ a.win:hover img{transform:scale(1.02)}
     <div><h4>Click any building</h4><p>The camera flies to it and shows its real data with a 24-hour chart.</p></div>
     <div><h4>Python, deck.gl, MapLibre</h4><p>OpenStreetMap, Overture and ESA WorldCover data.</p></div>
   </div>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/SmartCity" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/SmartCity/" target="_blank" rel="noopener">Open the live 3D map ↗</a><a class="quiet" href="https://github.com/AliZaid008/SmartCity" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
 </div></template>
 
 <template id="t-living"><div class="pg">
@@ -506,45 +518,32 @@ a.win:hover img{transform:scale(1.02)}
   <p class="pl">My college’s building as a source of real projects. Students report problems on a floor plan, supervisors turn them into course and graduation projects, and the dean gets a plan that is always ready.</p>
   <a class="win" href="https://github.com/AliZaid008/Green-college" target="_blank" rel="noopener" style="margin-bottom:32px"><div class="wb"><i></i><i></i><i></i><span>Living Building · College of AI</span></div><img src="img/living_en.jpg" alt="Living Building with open ideas, projected savings, a floor plan with reported problems and the four competition tracks" width="1440" height="900" loading="eager"></a>
   <div class="cols3"><div><h4>Arabic and English</h4><p>One page, no build step.</p></div><div><h4>Three roles</h4><p>Student, supervisor and dean, with university-email sign-in.</p></div><div><h4>AI advisor</h4><p>Through Groq, with the key kept on the server.</p></div></div>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/Green-college" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/Green-college/" target="_blank" rel="noopener">Open the live site ↗</a><a class="quiet" href="https://github.com/AliZaid008/Green-college" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
 </div></template>
 
-<template id="t-silent"><div class="pg">
-  <p class="pk">Computer vision and NLP, 2026</p>
-  <h2 class="ph">SilentVoice</h2>
-  <p class="pl">Affordable sign translation with a normal webcam. MediaPipe tracks the hands in about 120 ms, and a language model matches meaning instead of keywords, so “I need help” and “someone assist me” land on the same gesture pair.</p>
-  <div class="facts"><div><b class="or">121</b><span>gesture phrases</span></div><div><b>11</b><span>hand shapes</span></div><div><b>~120 ms</b><span>tracking latency</span></div><div><b>0</b><span>cloud GPUs needed</span></div></div>
-  <div class="win" style="margin-bottom:32px"><div class="wb"><i></i><i></i><i></i><span>SilentVoice · semantic gesture search</span></div><img src="img/silent.jpg" alt="SilentVoice home: search box for what you want to say, quick phrases and featured gesture pairs" width="1440" height="900" loading="eager"></div>
-  <div class="chips"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Sentence-Transformers</span><span>Streamlit</span></div>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/silent-voice" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
-</div></template>
-
-<template id="t-faq"><div class="pg">
-  <p class="pk">Team project, February 2026</p>
-  <h2 class="ph">College of AI Guide</h2>
-  <p class="pl">An Arabic and English guide that answers new students’ questions about admissions and departments, with search, and a form that sends new questions to the team. Built in Flask with classmates.</p>
-  <div class="win" style="margin-bottom:32px"><div class="wb"><i></i><i></i><i></i><span>College of AI Guide</span></div><img src="img/faq.jpg" alt="The guide in Arabic with the University of Baghdad and College of AI logos, an introduction and a question search" width="1440" height="900" loading="eager"></div>
-  <p class="pk">The code is private.</p>
-</div></template>
-
-<template id="t-game"><div class="pg">
-  <p class="pk">Game · Python and the Arcade library</p>
-  <h2 class="ph">Retro Platformer</h2>
-  <p class="pl">A five-level side-scroller. Every level is built by hand and gets harder: more platforms, wider gaps, slimes that patrol their ledges and spinning hazards. Collect the coins, reach the green flag, and keep your three lives.</p>
-  <div class="win crop" style="margin-bottom:20px"><div class="wb"><i></i><i></i><i></i><span>Retro Platformer · level 3 of 5</span></div><img src="img/game3.jpg" alt="Level 3: the player on the ground, a blue slime patrolling, coins above rising platforms" width="800" height="600" loading="eager"></div>
-  <div class="g3 crop">
-    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Level 1</span></div><img src="img/game1.jpg" alt="Level 1: one platform, two coins and the green goal flag" width="800" height="600" loading="eager"></div>
-    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Level 4</span></div><img src="img/game4.jpg" alt="Level 4: platforms climbing to the right with a slime on the ground" width="800" height="600" loading="eager"></div>
-    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Game over</span></div><img src="img/game5.jpg" alt="Game over screen on level 5 with a Restart button" width="800" height="600" loading="eager"></div>
+<template id="t-more"><div class="pg">
+  <p class="pk">Smaller projects</p>
+  <h2 class="ph">More work</h2>
+  <p class="pl">Two smaller projects. Both need a server, so there is no live version here: screenshots, and the code where it is public.</p>
+  <div class="mrow">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>SilentVoice · semantic gesture search</span></div><img src="img/silent.jpg" alt="SilentVoice home: search box for what you want to say, quick phrases and featured gesture pairs" width="1440" height="900" loading="lazy"></div>
+    <div>
+      <p class="pk">Computer vision and NLP, 2026</p>
+      <h3>SilentVoice</h3>
+      <p>Sign translation with a normal webcam. MediaPipe tracks the hands in about 120 ms, and a language model matches meaning instead of keywords. 121 gesture phrases built from 11 hand shapes.</p>
+      <div class="chips"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Sentence-Transformers</span><span>Streamlit</span></div>
+      <div class="links"><a class="quiet" href="https://github.com/AliZaid008/silent-voice" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+    </div>
   </div>
-  <div class="facts"><div><b class="or">5</b><span>hand-built levels</span></div><div><b>3</b><span>lives, with score and coins</span></div><div><b>0</b><span>missed jumps, thanks to coyote time</span></div><div><b>6</b><span>classes, one per part of the game</span></div></div>
-  <div class="cols3">
-    <div><h4>Game feel first</h4><p>Ground detection with “coyote time” buffering, so a jump pressed a moment late still counts.</p></div>
-    <div><h4>A camera that follows</h4><p>It tracks the player sideways and stays locked vertically, so the level never wobbles.</p></div>
-    <div><h4>Clean structure</h4><p>Player, enemies, platforms, coins and game state each live in their own file. Falling off resets the stage instantly.</p></div>
+  <div class="mrow">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>College of AI Guide</span></div><img src="img/faq.jpg" alt="The guide in Arabic with the University of Baghdad and College of AI logos, an introduction and a question search" width="1440" height="900" loading="lazy"></div>
+    <div>
+      <p class="pk">Team project, February 2026</p>
+      <h3>College of AI Guide</h3>
+      <p>An Arabic and English guide that answers new students’ questions about admissions and departments, with search and a form that sends new questions to the team. Built in Flask with classmates. The code is private.</p>
+      <div class="chips"><span>Flask</span><span>Arabic and English</span></div>
+    </div>
   </div>
-  <p class="pk">Controls: arrow keys to move and jump. R restarts, Q quits.</p>
-  <div class="links"><a class="quiet" href="https://github.com/AliZaid008/Python-Mini_Project" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
 </div></template>
 
 <template id="t-about"><div class="pg">
@@ -608,9 +607,7 @@ a.win:hover img{transform:scale(1.02)}
       <button type="button" data-go="route">Baghdad Route Finder <small>Graphs and research</small></button>
       <button type="button" data-go="twin">Baghdad Digital Twin</button>
       <button type="button" data-go="living">Living Building</button>
-      <button type="button" data-go="silent">SilentVoice</button>
-      <button type="button" data-go="faq">College of AI Guide</button>
-      <button type="button" data-go="game">Retro Platformer</button>
+      <button type="button" data-go="more">More work <small>Screenshots and code</small></button>
     </div></div>
   </section>
 </div></template>
@@ -657,8 +654,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
-const IMGS=['img/faq.jpg','img/emo2.jpg','img/game3.jpg','img/twin.jpg','img/living_en.jpg','img/gc_map_en.jpg','img/pulse.jpg','img/route.jpg','img/silent.jpg','img/ali_portrait.jpg'];
-const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_silent.jpg','img/cover_faq.jpg','img/cover_game.jpg','img/twin_heat.jpg','img/game1.jpg','img/game4.jpg','img/game5.jpg'];
+const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/pulse_spikes.jpg','img/route_compare.jpg','img/ali_portrait.jpg'];
+const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
 const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
 const ready=Promise.race([Promise.all(IMGS.map(src=>{const i=new Image();i.src=src;return Promise.race([i.decode().catch(()=>{}),sleep(5000)]).then(onLoad)})),sleep(6000).then(()=>{loaded=IMGS.length})]);
@@ -705,18 +702,16 @@ async function erase(el,{speed=34,live=()=>true}={}){const chs=[...el.querySelec
 
 /* ---------- data ---------- */
 const CARDS=[
- {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',r:0,c:0},
- {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',r:0,c:1},
- {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',r:0,c:2},
+ {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',live:1,r:0,c:0},
+ {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:0,c:1},
+ {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,r:0,c:2},
  {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:3},
- {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',r:0,c:4},
- {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',r:0,c:5},
- {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',r:0,c:6},
- {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:1},
- {id:'silent',t:'SilentVoice',s:'Vision and NLP',img:'img/cover_silent.jpg',r:1,c:2},
+ {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,r:0,c:4},
+ {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:0,c:5},
+ {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,r:0,c:6},
+ {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:2},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:3},
- {id:'faq',t:'College of AI Guide',s:'Team project',img:'img/cover_faq.jpg',r:1,c:4},
- {id:'game',t:'Retro Platformer',s:'5-level game',img:'img/cover_game.jpg',r:1,c:5}
+ {id:'more',t:'More work',s:'Screenshots and code',txt:['More work','Smaller projects'],quiet:true,r:1,c:4}
 ];
 const CC=3;
 
@@ -727,10 +722,10 @@ let stack=W<760,cards=[],active=0,G={},fitK=1;
 function fitWall(){fitK=1;build();if(stack)return;const tk=document.querySelector('.tick');if(!tk)return;
  const rest=()=>{cam.style.transform=`translateZ(${G.R}px) rotateX(0deg) rotateY(0deg)`};
  for(let n=0;n<10;n++){rest();const top=tk.getBoundingClientRect().top;let low=0;cards.forEach(k=>{const r=k.el.querySelector('.lab').getBoundingClientRect();if(r.right>0&&r.left<W)low=Math.max(low,r.bottom)});if(low<top-14||G.cw<=170)break;fitK*=.93;build()}}
-function faceHTML(c){if(c.aura)return `<div class="face aura"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="txt"><em>Contact</em><b>Let’s talk</b><span>alizaid2008c@gmail.com <u>↗</u></span></div></div>`;if(c.txt)return `<div class="face ${c.orange?'orange':'dark'}"><div class="txt"><b>${c.txt[0]}</b><span>${c.txt[1]}</span></div></div>`;
+function faceHTML(c){if(c.aura)return `<div class="face aura"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="txt"><em>Contact</em><b>Let’s talk</b><span>alizaid2008c@gmail.com <u>↗</u></span></div></div>`;if(c.txt)return `<div class="face ${c.orange?'orange':'dark'}${c.quiet?' quietface':''}"><div class="txt"><b>${c.txt[0]}</b><span>${c.txt[1]}</span></div></div>`;
  return `<div class="face${c.photo?' photo':''}"><img src="${c.img}" alt="" decoding="async"${c.pos?` style="object-position:${c.pos}"`:''}></div>`}
 function geom(){const rows=2;const cw=Math.round(Math.max(170,Math.min(540,W*.45,((H-240)/2-70)*1.6)*fitK)),ch=cw*10/16,R=Math.max(1000,W),step=(cw+40)/R*180/Math.PI,rowH=ch+80;G={rows,cw,ch,R,step,rowH,max:step*2.8}}
-function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id==='pulse'),...CARDS.filter(c=>c.id!=='about'&&c.id!=='pulse'&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
+function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id==='pulse'),...CARDS.filter(c=>c.id!=='about'&&c.id!=='pulse'&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card'+(c.live?' live':'');b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
   const w=stack?Math.min(W*.74,330):G.cw;b.style.setProperty('--w',w+'px');b.style.setProperty('--fdl',(-i*.7)+'s');
   b.innerHTML=`<div class="fl">${faceHTML(c)}<div class="lab"><span>${c.t}</span><small>${c.s}</small></div></div>`;
   b.addEventListener('click',()=>{if(stack&&i!==active){setActive(i);return}openPage(i)});
@@ -857,7 +852,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(650);if(!live())return;
  /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
- const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/game3.jpg','img/faq.jpg','img/living_en.jpg','img/silent.jpg'];
+ const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/gc_home_en.jpg','img/twin_heat.jpg','img/pulse_sql.jpg'];
  fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt=""></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
