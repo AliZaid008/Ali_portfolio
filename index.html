@@ -352,7 +352,7 @@ a.win:hover img{transform:scale(1.02)}
 
 /* live badge on the wall, quiet card for smaller work */
 .card.live .face{position:relative}
-.card.live .face:after{content:"● Live";position:absolute;top:10px;right:10px;z-index:3;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:rgba(10,10,9,.74);color:#7dff9b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.card.live .face:before{content:"● Live";position:absolute;top:10px;right:10px;z-index:3;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:rgba(10,10,9,.74);color:#7dff9b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
 .face.quietface{background:#121211;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .face.quietface .txt b{color:#a9a79f;font-size:calc(var(--w) * .09);font-weight:500;letter-spacing:-.02em}
 .face.quietface .txt span{color:#77756e;font-size:calc(var(--w) * .045)}
@@ -655,7 +655,7 @@ let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
 const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/pulse_spikes.jpg','img/route_compare.jpg','img/ali_portrait.jpg'];
-const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
+const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
 const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
 const ready=Promise.race([Promise.all(IMGS.map(src=>{const i=new Image();i.src=src;return Promise.race([i.decode().catch(()=>{}),sleep(5000)]).then(onLoad)})),sleep(6000).then(()=>{loaded=IMGS.length})]);
@@ -711,7 +711,7 @@ const CARDS=[
  {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,r:0,c:6},
  {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:2},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:3},
- {id:'more',t:'More work',s:'Screenshots and code',txt:['More work','Smaller projects'],quiet:true,r:1,c:4}
+ {id:'more',t:'More work',s:'Two smaller projects',img:'img/cover_more.jpg',r:1,c:4}
 ];
 const CC=3;
 
