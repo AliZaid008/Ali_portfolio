@@ -367,6 +367,10 @@ a.win:hover img{transform:scale(1.02)}
 .card.feat .face{box-shadow:0 0 0 1.5px rgba(255,170,110,.95),0 0 46px rgba(255,90,31,.5),0 40px 70px -30px rgba(0,0,0,.9)}
 .lab small{white-space:nowrap}.lab .ftl{display:flex;width:max-content;align-items:center;gap:.45em;margin:.55em 0 0;font-style:normal;font-size:.62em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;padding:.42em .8em;border-radius:99px;background:rgba(255,90,31,.16);color:#ffb68a;box-shadow:inset 0 0 0 1px rgba(255,130,70,.55)}
 .lab .ftl:before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--or);box-shadow:0 0 6px var(--or)}
+
+.fnote{position:absolute;left:0;right:0;top:clamp(78px,11vh,112px);z-index:5;margin:0;display:flex;justify-content:center;align-items:center;gap:.8em;padding:0 16px;text-align:center;font-size:clamp(10px,.85vw,12.5px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.58);pointer-events:none}
+.fnote i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or)}
+@media(max-width:600px){.fnote i{display:none}.fnote{letter-spacing:.14em}}
 </style>
 </head>
 <body>
@@ -422,6 +426,7 @@ a.win:hover img{transform:scale(1.02)}
     
     <button class="tool" id="replay" type="button" aria-label="Replay intro" title="Replay intro" style="width:40px;padding:0;justify-content:center;font-size:18px">↺</button>
   </div>
+  <p class="fnote"><i></i>Featured projects are my strongest and most recent work</p>
   <div class="space" id="space"><div class="cam" id="cam"></div></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="markOutline" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grow"/><feComposite in="grow" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="rgb(255,140,80)" flood-opacity=".14"/><feComposite in2="edge" operator="in"/></filter></svg><div class="mark" aria-hidden="true">Ali Hamandi</div><div class="tick" aria-hidden="true"><div class="tr"></div></div>
   <div id="dim"></div><div id="spot"></div><div class="grain" style="opacity:.045"></div>
