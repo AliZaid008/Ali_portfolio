@@ -560,7 +560,7 @@ a.win:hover img{transform:scale(1.02)}
 
 <template id="t-about"><div class="pg">
   <div class="about">
-    <div class="por"><img src="img/ali_portrait.jpg" alt="Portrait of Ali Hamandi" width="900" height="1200"></div>
+    <div class="por"><img src="img/ali_portrait2.jpg" alt="Portrait of Ali Hamandi" width="900" height="1200"></div>
     <div>
       <p class="pk">Artificial Intelligence and Big Data student · Baghdad, Iraq</p>
       <h2 class="ph">Ali Zaid Hamandi</h2>
@@ -656,7 +656,7 @@ a.win:hover img{transform:scale(1.02)}
 </div></template>
 
 <template id="t-contact"><div class="pg pc"><div class="about">
-  <div class="por"><img src="img/ali_portrait.jpg" alt="Portrait of Ali Hamandi" width="900" height="1200"></div>
+  <div class="por"><img src="img/ali_portrait2.jpg" alt="Portrait of Ali Hamandi" width="900" height="1200"></div>
   <div>
     <p class="pk">Contact</p>
     <h2 class="ph">Let’s bring your ideas to <span style="color:var(--or)">life</span>.</h2>
@@ -676,8 +676,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
-const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about.jpg','img/ali_portrait.jpg'];
-const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
+const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg','img/ali_portrait2.jpg'];
+const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
 const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
 const ready=Promise.race([Promise.all(IMGS.map(src=>{const i=new Image();i.src=src;return Promise.race([i.decode().catch(()=>{}),sleep(5000)]).then(onLoad)})),sleep(6000).then(()=>{loaded=IMGS.length})]);
@@ -727,7 +727,7 @@ const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',live:1,r:0,c:0},
  {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:1,c:0},
  {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,feat:1,r:0,c:3},
- {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:2},
+ {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about2.jpg',r:0,c:2},
  {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,feat:1,r:0,c:1},
  {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:1,c:1},
  {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,feat:1,r:0,c:4},
@@ -878,7 +878,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(650);if(!live())return;
  /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
- const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about.jpg'];
+ const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg'];
  fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
