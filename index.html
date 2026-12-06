@@ -850,7 +850,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  [['#icapT',1050],['#icapB',1250]].forEach(([q,d])=>$(q).animate([{opacity:0,transform:'translateY(10px)',filter:'blur(6px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:700,delay:d,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
  ic.querySelector('.sh').animate([{transform:'translateX(-130%) skewX(-18deg)'},{transform:'translateX(320%) skewX(-18deg)'}],{duration:900,delay:900,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
  $('#guides').animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)'}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
- await sleep(1350);if(!live())return;
+ await sleep(2250);if(!live())return;
  /* 3: the card pushes past the camera and is fully gone before the panorama of real screenshots fades in */
  ic.getAnimations().forEach(a=>{try{a.commitStyles()}catch(_){}a.cancel()});
  ic.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.8)',opacity:0}],{duration:380,easing:'cubic-bezier(.55,0,.75,.2)',fill:'forwards'});
