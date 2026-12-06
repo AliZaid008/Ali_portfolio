@@ -51,7 +51,8 @@ a{color:inherit}
 #wave{position:absolute;inset:0;width:100%;height:100%}
 .guides{position:absolute;inset:0;pointer-events:none}
 .guides i{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,255,255,.28)}
-#icard{position:absolute;left:50%;top:50%;width:min(320px,60vw);aspect-ratio:16/10;margin:calc(min(320px,60vw)*-.3125) 0 0 calc(min(320px,60vw)*-.5);background:#fff;color:#111;border-radius:8px;display:grid;place-items:center;font-size:clamp(13px,1.3vw,17px);font-weight:500;opacity:0;box-shadow:0 0 60px rgba(255,90,31,.35)}
+#icard{position:absolute;left:50%;top:50%;width:min(320px,60vw);aspect-ratio:16/10;margin:calc(min(320px,60vw)*-.3125) 0 0 calc(min(320px,60vw)*-.5);background:#fff;color:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:.28em;overflow:hidden;font-size:clamp(22px,2.5vw,34px);font-weight:600;letter-spacing:-.035em;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 90px rgba(255,90,31,.55),0 30px 80px rgba(0,0,0,.55)}
+#icard .w{display:inline-block;overflow:hidden;padding:.08em 0}#icard .w b{display:inline-block;font-weight:inherit;transform:translateY(115%)}#icard .or{color:var(--or)}#icard .sh{position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,150,90,.55),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
 #pano{position:absolute;inset:0;perspective:900px;display:grid;place-items:center}
 #ring{position:relative;width:1px;height:1px;transform-style:preserve-3d;will-change:transform}
 #icard,.g-op .monowrap,#gate .wflash{will-change:transform,opacity}
@@ -399,7 +400,7 @@ a.win:hover img{transform:scale(1.02)}
 
 <div id="intro" aria-hidden="true">
   <div class="sc white" id="s1"><div class="words" id="w1"></div><div id="swoosh"></div></div>
-  <div class="sc" id="s2"><canvas id="wave"></canvas><div class="guides" id="guides"><i style="left:38%"></i><i style="left:62%"></i></div><div id="icard">What I’ve built</div></div>
+  <div class="sc" id="s2"><canvas id="wave"></canvas><div class="guides" id="guides"><i style="left:38%"></i><i style="left:62%"></i></div><div id="icard"><span class="w"><b>What I’ve</b></span><span class="w"><b class="or">built</b></span><i class="sh"></i></div></div>
   <div class="sc" id="s3"><div id="pano"><div id="ring"></div></div></div>
   <div class="sc" id="beam"><div class="t" id="bt"></div></div>
   <div class="sc" id="fly"><div class="st" id="flyst"></div></div>
@@ -654,7 +655,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
-const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/pulse_spikes.jpg','img/route_compare.jpg','img/ali_portrait.jpg'];
+const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about.jpg','img/ali_portrait.jpg'];
 const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
 const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
@@ -833,7 +834,9 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(780);if(!live())return;
  /* 2: hard cut to black, orange wave, a card zooms in */
  s2.style.opacity=1;s1.style.opacity=0;cut('#ff5a1f',.7);wave();sfx.hit();shake();punch(s2,1.18);
- ic.animate([{opacity:0,transform:'scale(.2) rotate(-6deg)'},{opacity:1,transform:'scale(.55) rotate(0)',offset:.35},{opacity:1,transform:'scale(1)'}],{duration:1500,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
+ ic.animate([{opacity:0,transform:'scale(.2) rotate(-6deg)',filter:'blur(14px)'},{opacity:1,transform:'scale(.55) rotate(0)',filter:'blur(4px)',offset:.35},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],{duration:1500,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
+ ic.querySelectorAll('.w b').forEach((b,i)=>{b.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:720,delay:620+i*170,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});setTimeout(()=>live()&&sfx.key(i?'space':''),620+i*170)});
+ ic.querySelector('.sh').animate([{transform:'translateX(-130%) skewX(-18deg)'},{transform:'translateX(320%) skewX(-18deg)'}],{duration:900,delay:900,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
  $('#guides').animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)'}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
  await sleep(1350);if(!live())return;
  /* 3: the card pushes past the camera and is fully gone before the panorama of real screenshots fades in */
@@ -852,7 +855,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(650);if(!live())return;
  /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
- const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/gc_home_en.jpg','img/twin_heat.jpg','img/pulse_sql.jpg'];
+ const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about.jpg'];
  fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
