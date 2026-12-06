@@ -403,7 +403,7 @@ a.win:hover img{transform:scale(1.02)}
     </svg></div>
     <div class="nm2">ALI HAMANDI</div>
     <div class="sub2">Portfolio · 2026</div>
-    <div class="facts2"><span><b>1st</b> Green Code Hackathon</span><i></i><span><b>100/100</b> NURAI 2026</span><i></i><span><b>2×</b> Team leader</span></div>
+    <div class="facts2"><span><b>1st</b> Green Code Hackathon</span><i></i><span><b>100/100</b> NURAI 2026</span><i></i><span><b>2×</b> Award-winning team leader</span></div>
     <div class="wflash"></div>
   </div>
 </div>
@@ -566,7 +566,7 @@ a.win:hover img{transform:scale(1.02)}
       <h2 class="ph">Ali Zaid Hamandi</h2>
       <p class="pl">I study at the College of Artificial Intelligence, University of Baghdad, in the Big Data Department. Environmental problems in Iraq are a focus of mine, which is where Green Code and Living Building came from. I lead teams, and I like building the whole thing myself: the design, the code and the presentation.</p>
       <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><b class="or">2×</b><span>team leader: The Logitro and Agent X Robotics</span></div>
+        <div><b class="or">2×</b><span>award-winning team leader: The Logitro and Agent X Robotics</span></div>
         <div><b>1st</b><span>Green Code Hackathon, 2026</span></div>
         <div><b>100</b><span>out of 100 at NURAI 2026</span></div>
         <div><b>5</b><span>certificates in 2026</span></div>
@@ -773,7 +773,7 @@ space.addEventListener('wheel',e=>{if(stack)return;e.preventDefault();C.toff=Mat
 function loop(){if(camOn&&!stack){const k=reduce?1:.08;C.off+=(C.toff-C.off)*k;C.ry+=(C.px*7-C.ry)*k;C.rx+=(-C.py*5-C.rx)*k;
   cam.style.transform=`translateZ(${G.R.toFixed(0)}px) rotateX(${C.rx.toFixed(2)}deg) rotateY(${(C.off+C.ry).toFixed(2)}deg)`}else if(stack)cam.style.transform='';requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-(()=>{const items=['1st place · Green Code Hackathon 2026','100 / 100 · NURAI 2026','Team leader · The Logitro','Team leader · Agent X Robotics','Python','TensorFlow','OpenCV','MediaPipe','Node.js','Power BI','Supabase','deck.gl','Raspberry Pi','Huawei ICT Academy','University of Baghdad · College of AI'];const h=items.map(t=>`<span>${t}</span><b>✦</b>`).join('');$('.tick .tr').innerHTML=h+h})();
+(()=>{const items=['1st place · Green Code Hackathon 2026','100 / 100 · NURAI 2026','Team leader · The Logitro · 1st place','Team leader · Agent X Robotics · 100 / 100','Python','TensorFlow','OpenCV','MediaPipe','Node.js','Power BI','Supabase','deck.gl','Raspberry Pi','Huawei ICT Academy','University of Baghdad · College of AI'];const h=items.map(t=>`<span>${t}</span><b>✦</b>`).join('');$('.tick .tr').innerHTML=h+h})();
 function paintHint(){return;$('#hint').textContent=stack?'Swipe or use the arrows · tap the front card to open':'Drag or scroll to turn the wall · click any card'}
 function showHome(fromIntro){home.classList.add('on');stack=W<760;home.classList.toggle('stackmode',stack);paintHint();C.off=C.toff=0;fitWall();camOn=true;C.off=C.toff=0;
  if(reduce)return;
