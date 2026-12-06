@@ -51,7 +51,8 @@ a{color:inherit}
 #wave{position:absolute;inset:0;width:100%;height:100%}
 .guides{position:absolute;inset:0;pointer-events:none}
 .guides i{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,255,255,.28)}
-#icard{position:absolute;left:50%;top:50%;width:min(320px,60vw);aspect-ratio:16/10;margin:calc(min(320px,60vw)*-.3125) 0 0 calc(min(320px,60vw)*-.5);background:#fff;color:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:.28em;overflow:hidden;font-size:clamp(22px,2.5vw,34px);font-weight:600;letter-spacing:-.035em;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 90px rgba(255,90,31,.55),0 30px 80px rgba(0,0,0,.55)}
+#icard{position:absolute;left:50%;top:50%;width:min(560px,78vw);aspect-ratio:16/10;margin:calc(min(560px,78vw)*-.3125) 0 0 calc(min(560px,78vw)*-.5);background:#fff;color:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:.28em;overflow:hidden;font-size:clamp(28px,4.2vw,60px);font-weight:600;letter-spacing:-.035em;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 90px rgba(255,90,31,.55),0 30px 80px rgba(0,0,0,.55)}
+#s2 .icap{position:absolute;left:0;right:0;text-align:center;font-size:clamp(11px,1vw,14px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.62);opacity:0}#s2 .icap.top{top:calc(50% - min(560px,78vw)*.3125 - 52px)}#s2 .icap.bot{top:calc(50% + min(560px,78vw)*.3125 + 30px);display:flex;justify-content:center;align-items:center;gap:14px}#s2 .icap i{width:4px;height:4px;border-radius:50%;background:var(--or)}
 #icard .w{display:inline-block;overflow:hidden;padding:.08em 0}#icard .w b{display:inline-block;font-weight:inherit;transform:translateY(115%)}#icard .or{color:var(--or)}#icard .sh{position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,150,90,.55),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
 #pano{position:absolute;inset:0;perspective:900px;display:grid;place-items:center}
 #ring{position:relative;width:1px;height:1px;transform-style:preserve-3d;will-change:transform}
@@ -361,6 +362,11 @@ a.win:hover img{transform:scale(1.02)}
 .mrow h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 10px}
 .mrow p{line-height:1.5;color:#cfcdc6}
 @media(max-width:760px){.mrow{grid-template-columns:1fr;gap:16px}}
+
+/* featured: the three strongest projects */
+.card.feat .face{box-shadow:0 0 0 1.5px rgba(255,170,110,.95),0 0 46px rgba(255,90,31,.5),0 40px 70px -30px rgba(0,0,0,.9)}
+.lab small{white-space:nowrap}.lab .ftl{display:flex;width:max-content;align-items:center;gap:.45em;margin:.55em 0 0;font-style:normal;font-size:.62em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;padding:.42em .8em;border-radius:99px;background:rgba(255,90,31,.16);color:#ffb68a;box-shadow:inset 0 0 0 1px rgba(255,130,70,.55)}
+.lab .ftl:before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--or);box-shadow:0 0 6px var(--or)}
 </style>
 </head>
 <body>
@@ -400,7 +406,7 @@ a.win:hover img{transform:scale(1.02)}
 
 <div id="intro" aria-hidden="true">
   <div class="sc white" id="s1"><div class="words" id="w1"></div><div id="swoosh"></div></div>
-  <div class="sc" id="s2"><canvas id="wave"></canvas><div class="guides" id="guides"><i style="left:38%"></i><i style="left:62%"></i></div><div id="icard"><span class="w"><b>What I’ve</b></span><span class="w"><b class="or">built</b></span><i class="sh"></i></div></div>
+  <div class="sc" id="s2"><canvas id="wave"></canvas><div class="guides" id="guides"><i style="left:calc(50% - min(280px,39vw))"></i><i style="left:calc(50% + min(280px,39vw))"></i></div><div class="icap top" id="icapT">Portfolio · 2026</div><div class="icap bot" id="icapB">6 live projects <i></i> 1st place <i></i> 100 / 100</div><div id="icard"><span class="w"><b>What I’ve</b></span><span class="w"><b class="or">built</b></span><i class="sh"></i></div></div>
   <div class="sc" id="s3"><div id="pano"><div id="ring"></div></div></div>
   <div class="sc" id="beam"><div class="t" id="bt"></div></div>
   <div class="sc" id="fly"><div class="st" id="flyst"></div></div>
@@ -704,12 +710,12 @@ async function erase(el,{speed=34,live=()=>true}={}){const chs=[...el.querySelec
 /* ---------- data ---------- */
 const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',live:1,r:0,c:0},
- {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:0,c:1},
- {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,r:0,c:4},
+ {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:1,c:0},
+ {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,feat:1,r:0,c:3},
  {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:2},
- {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,r:0,c:3},
- {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:1,c:0},
- {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,r:1,c:1},
+ {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,feat:1,r:0,c:1},
+ {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:1,c:1},
+ {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,feat:1,r:0,c:4},
  {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:2},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:3},
  {id:'more',t:'More work',s:'Two smaller projects',img:'img/cover_more.jpg',r:1,c:4}
@@ -726,9 +732,9 @@ function fitWall(){fitK=1;build();if(stack)return;const tk=document.querySelecto
 function faceHTML(c){if(c.aura)return `<div class="face aura"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="txt"><em>Contact</em><b>Let’s talk</b><span>alizaid2008c@gmail.com <u>↗</u></span></div></div>`;if(c.txt)return `<div class="face ${c.orange?'orange':'dark'}${c.quiet?' quietface':''}"><div class="txt"><b>${c.txt[0]}</b><span>${c.txt[1]}</span></div></div>`;
  return `<div class="face${c.photo?' photo':''}"><img src="${c.img}" alt="" decoding="async"${c.pos?` style="object-position:${c.pos}"`:''}></div>`}
 function geom(){const rows=2;const cw=Math.round(Math.max(170,Math.min(540,W*.45,((H-240)/2-70)*1.6)*fitK)),ch=cw*10/16,R=Math.max(1000,W),step=(cw+40)/R*180/Math.PI,rowH=ch+80;G={rows,cw,ch,R,step,rowH,max:step*2.8}}
-function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id==='pulse'),...CARDS.filter(c=>c.id!=='about'&&c.id!=='pulse'&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card'+(c.live?' live':'');b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
+function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id==='pulse'),...CARDS.filter(c=>c.id!=='about'&&c.id!=='pulse'&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card'+(c.live?' live':'')+(c.feat?' feat':'');b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
   const w=stack?Math.min(W*.74,330):G.cw;b.style.setProperty('--w',w+'px');b.style.setProperty('--fdl',(-i*.7)+'s');
-  b.innerHTML=`<div class="fl">${faceHTML(c)}<div class="lab"><span>${c.t}</span><small>${c.s}</small></div></div>`;
+  b.innerHTML=`<div class="fl">${faceHTML(c)}<div class="lab"><span>${c.t}${c.feat?'<em class="ftl">Featured</em>':''}</span><small>${c.s}</small></div></div>`;
   b.addEventListener('click',()=>{if(stack&&i!==active){setActive(i);return}openPage(i)});
   b.addEventListener('pointerenter',()=>{if(!stack)sfx.hover()});
   b.addEventListener('focus',()=>{if(stack)setActive(i);else C.toff=Math.max(-G.max,Math.min(G.max,(c.c-CC)*G.step))});
@@ -836,6 +842,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  s2.style.opacity=1;s1.style.opacity=0;cut('#ff5a1f',.7);wave();sfx.hit();shake();punch(s2,1.18);
  ic.animate([{opacity:0,transform:'scale(.2) rotate(-6deg)',filter:'blur(14px)'},{opacity:1,transform:'scale(.55) rotate(0)',filter:'blur(4px)',offset:.35},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],{duration:1500,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
  ic.querySelectorAll('.w b').forEach((b,i)=>{b.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:720,delay:620+i*170,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});setTimeout(()=>live()&&sfx.key(i?'space':''),620+i*170)});
+ [['#icapT',1050],['#icapB',1250]].forEach(([q,d])=>$(q).animate([{opacity:0,transform:'translateY(10px)',filter:'blur(6px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:700,delay:d,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
  ic.querySelector('.sh').animate([{transform:'translateX(-130%) skewX(-18deg)'},{transform:'translateX(320%) skewX(-18deg)'}],{duration:900,delay:900,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
  $('#guides').animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)'}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
  await sleep(1350);if(!live())return;
@@ -843,6 +850,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  ic.getAnimations().forEach(a=>{try{a.commitStyles()}catch(_){}a.cancel()});
  ic.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.8)',opacity:0}],{duration:380,easing:'cubic-bezier(.55,0,.75,.2)',fill:'forwards'});
  $('#guides').animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});
+ document.querySelectorAll('#s2 .icap').forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}));
  sfx.whoosh(1.3,false,.2);
  await sleep(380);if(!live())return;ic.getAnimations().forEach(x=>x.cancel());ic.style.opacity=0;
  s3.animate([{opacity:0},{opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
