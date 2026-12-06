@@ -352,7 +352,7 @@ a.win:hover img{transform:scale(1.02)}
 
 /* live badge on the wall, quiet card for smaller work */
 .card.live .face{position:relative}
-.card.live .face:before{content:"● Live";position:absolute;top:10px;right:10px;z-index:3;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:rgba(10,10,9,.74);color:#7dff9b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.card.live .face:before{content:"LIVE";position:absolute;top:calc(var(--w) * .028);right:calc(var(--w) * .028);z-index:3;font-size:calc(var(--w) * .026);font-weight:700;letter-spacing:.12em;line-height:1;padding:.5em .85em;border-radius:99px;background:#e0261d;color:#fff;box-shadow:0 2px 10px rgba(224,38,29,.45),inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none}
 .face.quietface{background:#121211;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .face.quietface .txt b{color:#a9a79f;font-size:calc(var(--w) * .09);font-weight:500;letter-spacing:-.02em}
 .face.quietface .txt span{color:#77756e;font-size:calc(var(--w) * .045)}
@@ -704,16 +704,16 @@ async function erase(el,{speed=34,live=()=>true}={}){const chs=[...el.querySelec
 const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',live:1,r:0,c:0},
  {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:0,c:1},
- {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,r:0,c:2},
- {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:3},
- {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,r:0,c:4},
- {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:0,c:5},
- {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,r:0,c:6},
+ {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,r:0,c:4},
+ {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about.jpg',r:0,c:2},
+ {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,r:0,c:3},
+ {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:1,c:0},
+ {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,r:1,c:1},
  {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:2},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:3},
  {id:'more',t:'More work',s:'Two smaller projects',img:'img/cover_more.jpg',r:1,c:4}
 ];
-const CC=3;
+const CC=2;
 
 /* ---------- home: a curved wall of cards (desktop) or a swipe stack (phone) ---------- */
 const home=$('#home'),space=$('#space'),cam=$('#cam'),dots=$('#dots'),dim=$('#dim');
@@ -818,7 +818,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  [s1,s2,s3,bm,fly,s6].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=0});[w1,w6,bt].forEach(e=>{e.innerHTML='';e.getAnimations().forEach(a=>a.cancel())});
  const pw=Math.min(W*.5,680),ph=pw*10/16,step=26,R=(pw+28)/(2*Math.tan(step*Math.PI/360));
  ring.getAnimations().forEach(a=>a.cancel());ic.getAnimations().forEach(a=>a.cancel());ic.style.opacity=0;
- ring.innerHTML=IMGS.slice(0,8).map((src,i)=>`<div class="pn" style="width:${pw}px;height:${ph}px;margin:${-ph/2}px 0 0 ${-pw/2}px;transform:rotateY(${(i-2)*step}deg) translateZ(${R}px)"><img src="${src}" alt="" decoding="sync"></div>`).join('');
+ ring.innerHTML=IMGS.slice(0,8).map((src,i)=>`<div class="pn" style="width:${pw}px;height:${ph}px;margin:${-ph/2}px 0 0 ${-pw/2}px;transform:rotateY(${(i-2)*step}deg) translateZ(${R}px)"><img src="${src}" alt="" decoding="sync" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  ring.style.transform=`translateZ(${-R-600}px) rotateY(${step*1.5}deg)`;
  ring.querySelectorAll('img').forEach(im=>{im.decode&&im.decode().catch(()=>{})});
  /* 1: typed on white: Welcome, erased, then "to my Portfolio" */
@@ -853,7 +853,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
  const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/gc_home_en.jpg','img/twin_heat.jpg','img/pulse_sql.jpg'];
- fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt=""></div>`).join('');
+ fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
  orb.forEach(el=>{el.style.opacity=0});
