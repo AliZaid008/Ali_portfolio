@@ -273,6 +273,20 @@ a.win:hover img{transform:scale(1.02)}
 @media(prefers-reduced-motion:reduce){.tick .tr,.face.aura i{animation:none}}
 
 .crop img{aspect-ratio:16/8;object-fit:cover;object-position:50% 100%}
+.photos img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.cvwin{background:#fff}
+.hero2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:12px}
+.hero2 .pl{max-width:none}
+.shot{margin:0 0 32px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,90,31,.12);position:relative}
+.shot{align-self:center;justify-self:end;width:100%;max-width:400px}
+.pg .shot img{display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;font-size:14px;color:#eee;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cvside{position:sticky;top:24px}
+.cvside .pl{max-width:none}
+.cvfacts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:900px){.hero2,.cvgrid{grid-template-columns:minmax(0,1fr)}.shot{max-width:420px}.cvside{position:static}}
+.cvwin img{display:block;width:100%;height:auto}
 .g3.crop img{aspect-ratio:4/3;object-position:50% 100%}
 .pg.pc{min-height:calc(100vh - 66px);display:flex;align-items:center;position:relative}
 .pg.pc>.about{width:100%;align-items:center}
@@ -404,14 +418,14 @@ a.win:hover img{transform:scale(1.02)}
     </svg></div>
     <div class="nm2">ALI HAMANDI</div>
     <div class="sub2">Portfolio · 2026</div>
-    <div class="facts2"><span><b>1st</b> Green Code Hackathon</span><i></i><span><b>100/100</b> NURAI 2026</span><i></i><span><b>2×</b> Award-winning team leader</span></div>
+    <div class="facts2"><span><b>2×</b> 1st place in hackathons</span><i></i><span><b>100/100</b> NURAI 2026</span><i></i><span><b>3×</b> Award-winning team leader</span></div>
     <div class="wflash"></div>
   </div>
 </div>
 
 <div id="intro" aria-hidden="true">
   <div class="sc white" id="s1"><div class="words" id="w1"></div><div id="swoosh"></div></div>
-  <div class="sc" id="s2"><canvas id="wave"></canvas><div class="guides" id="guides"><i style="left:calc(50% - min(280px,39vw))"></i><i style="left:calc(50% + min(280px,39vw))"></i></div><div class="icap top" id="icapT">Portfolio · 2026</div><div class="icap bot" id="icapB">6 live projects <i></i> Team leader, twice</div><div id="icard"><span class="w"><b>What I’ve</b></span><span class="w"><b class="or">built</b></span><i class="sh"></i></div></div>
+  <div class="sc" id="s2"><canvas id="wave"></canvas><div class="guides" id="guides"><i style="left:calc(50% - min(280px,39vw))"></i><i style="left:calc(50% + min(280px,39vw))"></i></div><div class="icap top" id="icapT">Portfolio · 2026</div><div class="icap bot" id="icapB">7 live projects <i></i> Team leader, three times</div><div id="icard"><span class="w"><b>What I’ve</b></span><span class="w"><b class="or">built</b></span><i class="sh"></i></div></div>
   <div class="sc" id="s3"><div id="pano"><div id="ring"></div></div></div>
   <div class="sc" id="beam"><div class="t" id="bt"></div></div>
   <div class="sc" id="fly"><div class="st" id="flyst"></div></div>
@@ -458,6 +472,44 @@ a.win:hover img{transform:scale(1.02)}
   </div>
   <div class="chips"><span>Python</span><span>SQL</span><span>DuckDB</span><span>pandas</span><span>scikit-learn</span><span>D3</span><span>GitHub Actions</span><span>Parquet</span></div>
   <div class="links"><a class="quiet" href="https://alizaid008.github.io/wikipedia-pulse/" target="_blank" rel="noopener">Open the live site ↗</a><a class="quiet" href="https://github.com/AliZaid008/wikipedia-pulse" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+</div></template>
+
+<template id="t-fraud"><div class="pg">
+  <div class="hero2">
+  <div>
+  <p class="pk">FinTech Fraud Detection Hackathon, College of Artificial Intelligence, University of Baghdad, December 9, 2026</p>
+  <div class="big1">1st</div>
+  <h2 class="ph">Raqib, fraud detection for Iraqi e-payments</h2>
+  <p class="pl">I led our team. The task was to catch fraudulent payments in a small, imbalanced and deliberately messy dataset of Iraqi card, wallet and hawala transactions. We cleaned it, trained a model that caught every fraud with no false alarms, and built a web app around it that checks one transaction or a whole Excel file, shows why it was flagged, and runs entirely in the browser. We finished first of 12 teams, with 114 out of 100.</p>
+  </div>
+  <figure class="shot"><img src="img/fraud_moment.jpg" alt="Ali smiling in the audience as the results were announced" width="960" height="1200" loading="eager"><figcaption>Results day, December 9, 2026</figcaption></figure>
+  </div>
+  <div class="win" style="margin-bottom:20px"><div class="wb"><i></i><i></i><i></i><span>Raqib · the live checker, scoring a night-time burst far from home</span></div><img src="img/fraud_checker.jpg" alt="The checker: a 3.2 million IQD payment at 3 am, 640 km from home, flagged at 100% fraud probability by 398 of 400 trees, with a risk radar" width="1440" height="900" loading="eager"></div>
+  <div class="facts"><div><b class="or">114</b><span>out of 100: full marks on model and cleaning, plus the interface bonus</span></div><div><b>1.000</b><span>F1 score, cross-validated 25 times</span></div><div><b>0</b><span>fraud missed, 0 false alarms</span></div><div><b>5,000</b><span>new synthetic payments in the stress test, still 100% right</span></div></div>
+  <div class="g2 crop">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>The 120 test payments: fraud sits in its own corner</span></div><img src="img/fraud_results.jpg" alt="Results: amount against distance, with every flagged payment inside a shaded fraud zone, and a 24-hour clock where fraud gathers after midnight" width="1440" height="900" loading="eager"></div>
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Upload a CSV or Excel file, every row is scored</span></div><img src="img/fraud_upload.jpg" alt="Upload: 5,125 rows scored with 1.000 accuracy, precision, recall and F1, 772 fraud caught and none missed" width="1440" height="900" loading="eager"></div>
+  </div>
+  <div class="cols3">
+    <div><h4>The data</h4><ul><li>27 ways of writing 7 cities, Arabic included, unified</li><li>Placeholders like 999,999,999 IQD and 25,000 km caught by fixed rules</li><li>Gaps filled inside the pipeline, with a flag that they were missing</li></ul></div>
+    <div><h4>The model</h4><ul><li>Six models compared, balanced weights against SMOTE</li><li>A 400-tree Random Forest won, picked by repeated cross-validation</li><li>Stress-tested on synthetic data: messy files, disguised fraud, rarer fraud</li></ul></div>
+    <div><h4>The app</h4><ul><li>The trained forest rebuilt in JavaScript, identical to Python</li><li>Risk radar, live charts and rejected impossible values</li><li>Works on phones, hosted free on GitHub Pages</li></ul></div>
+  </div>
+  <div class="chips"><span>Python</span><span>scikit-learn</span><span>pandas</span><span>Random Forest</span><span>JavaScript</span><span>SheetJS</span><span>GitHub Pages</span></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/hackathon/" target="_blank" rel="noopener">Open the live app ↗</a><a class="quiet" href="https://alizaid008.github.io/hackathon/stress-test.html" target="_blank" rel="noopener">The stress test ↗</a><a class="quiet" href="https://github.com/AliZaid008/hackathon" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+</div></template>
+
+<template id="t-cv"><div class="pg">
+  <div class="cvgrid">
+  <div class="cvside">
+  <p class="pk">One page, updated December 2026</p>
+  <h2 class="ph">My CV</h2>
+  <p class="pl">Education, projects, awards and skills on a single page. Download it as a PDF, or read it here.</p>
+  <div class="links" style="margin-bottom:32px"><a class="btn" href="Ali_Zaid_Hamandi_CV.pdf" download>Download the PDF</a><a class="quiet" href="Ali_Zaid_Hamandi_CV.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+  <div class="facts cvfacts"><div><b class="or">2×</b><span>1st place in hackathons, both as team leader</span></div><div><b>5</b><span>projects, each with a live link</span></div><div><b>100</b><span>out of 100 at NURAI 2026</span></div><div><b>7</b><span>certificates and programmes in 2026</span></div></div>
+  </div>
+  <div class="win cvwin"><img src="img/cv_page.jpg" alt="Ali Zaid Hamandi's one-page CV: education, five projects, awards and skills" width="1632" height="2112" loading="eager"></div>
+  </div>
 </div></template>
 
 <template id="t-green"><div class="pg">
@@ -513,16 +565,22 @@ a.win:hover img{transform:scale(1.02)}
 </div></template>
 
 <template id="t-twin"><div class="pg">
-  <p class="pk">City simulation, October 2026</p>
+  <p class="pk">College of AI project exhibition, University of Baghdad, December 2026</p>
   <h2 class="ph">Baghdad Digital Twin</h2>
-  <p class="pl">Al-Jadriyah and Al-Karrada rebuilt in 3D from real buildings, satellite heat, vegetation and land cover, with a July day of traffic, heat, power and NO₂ simulated hour by hour. Drag the line to compare.</p>
-  <div class="cmp"><img src="img/twin_heat.jpg" alt="The districts coloured by simulated air temperature at 15:00" width="1440" height="900"><img class="over" src="img/twin.jpg" alt="The districts in realistic colours" width="1440" height="900"><span class="tag l">Realistic</span><span class="tag r">Air temperature, 15:00</span><div class="hd"></div><input type="range" min="0" max="100" value="50" aria-label="Compare the realistic view with the air temperature view"></div>
-  <div class="cols3">
-    <div><h4>Ask “what if”</h4><p>Rush hour, a heatwave or a car-free day, and the whole city answers at once.</p></div>
-    <div><h4>Click any building</h4><p>The camera flies to it and shows its real data with a 24-hour chart.</p></div>
-    <div><h4>Python, deck.gl, MapLibre</h4><p>OpenStreetMap, Overture and ESA WorldCover data.</p></div>
+  <p class="pl">A living 3D copy of Al-Karrada, Al-Jadriyah and the University of Baghdad campus. Pick a day, change the city by planting trees or cooling roofs, and watch heat, traffic, electricity and air respond hour by hour, all checked against real 2025 data. A team project with Hassan Saeed Mohammed Hussain and Ahmed Haider Kadhim, supervised by Dr. Jalal Sadoon.</p>
+  <div class="win" style="margin-bottom:20px"><div class="wb"><i></i><i></i><i></i><span>Baghdad Digital Twin · a time-lapse of the real hottest day of 2025</span></div><img src="img/twin_home.jpg" alt="The 3D twin of Karrada and Jadriyah along the Tigris, with 15,489 buildings, 176 simulated zones and a live clock for the hottest day of 2025" width="1440" height="900" loading="eager"></div>
+  <div class="facts"><div><b class="or">15,489</b><span>buildings in the two districts</span></div><div><b>8,760</b><span>hours of real 2025 weather</span></div><div><b>r = 0.78</b><span>match with satellite heat, 176 zones</span></div><div><b>1.1 ms</b><span>per full simulation, in the browser</span></div></div>
+  <div class="g2 crop">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Scenario lab: nine days, from car-free to the worst heatwave</span></div><img src="img/twin_lab.jpg" alt="The scenario lab: choose a day, plant trees or add cool roofs, and read the result in plain words" width="1440" height="900" loading="eager"></div>
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>Benchmarks: every claim checked against real measurements</span></div><img src="img/twin_benchmarks.jpg" alt="Benchmarks: the weather curve against measured July data and zone heat against Landsat satellite readings" width="1440" height="900" loading="eager"></div>
   </div>
-  <div class="links"><a class="quiet" href="https://alizaid008.github.io/SmartCity/" target="_blank" rel="noopener">Open the live 3D map ↗</a><a class="quiet" href="https://github.com/AliZaid008/SmartCity" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+  <div class="cols3">
+    <div><h4>Ask “what if”</h4><ul><li>Heatwave, rush hour, Friday, car-free and more</li><li>Trees and white roofs: −0.9 °C and −4 MW on the hottest day</li><li>Save scenarios and compare them side by side</li></ul></div>
+    <div><h4>Real data underneath</h4><ul><li>Buildings from OpenStreetMap, Microsoft and Overture</li><li>Landsat heat, Sentinel-2 vegetation, WorldPop residents</li><li>ERA5 weather and CAMS air quality for all of 2025</li></ul></div>
+    <div><h4>A campus, building by building</h4><ul><li>595 University of Baghdad buildings and 1,167 trees</li><li>The 82.7 m Presidency Tower from 18 mapped parts</li><li>An AI forecast of tomorrow’s Baghdad heat</li></ul></div>
+  </div>
+  <div class="chips"><span>Python</span><span>scikit-learn</span><span>3D web graphics</span><span>Landsat</span><span>Sentinel-2</span><span>OpenStreetMap</span><span>ERA5</span><span>GitHub Pages</span></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/baghdad-digital-twin/" target="_blank" rel="noopener">Open the live twin ↗</a><a class="quiet" href="https://github.com/AliZaid008/baghdad-digital-twin" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
 </div></template>
 
 <template id="t-living"><div class="pg">
@@ -567,8 +625,8 @@ a.win:hover img{transform:scale(1.02)}
       <h2 class="ph">Ali Zaid Hamandi</h2>
       <p class="pl">I study at the College of Artificial Intelligence, University of Baghdad, in the Big Data Department. Environmental problems in Iraq are a focus of mine, which is where Green Code and Living Building came from. I lead teams, and I like building the whole thing myself: the design, the code and the presentation.</p>
       <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><b class="or">2×</b><span>award-winning team leader: The Logitro and Agent X Robotics</span></div>
-        <div><b>1st</b><span>Green Code Hackathon, 2026</span></div>
+        <div><b class="or">3×</b><span>award-winning team leader: Fraud Detection, Green Code and EmoBridge</span></div>
+        <div><b>2×</b><span>1st place in hackathons: FinTech Fraud Detection and Green Code, 2026</span></div>
         <div><b>100</b><span>out of 100 at NURAI 2026</span></div>
         <div><b>5</b><span>certificates in 2026</span></div>
       </div>
@@ -584,7 +642,7 @@ a.win:hover img{transform:scale(1.02)}
     <div class="skills">
       <div><h4>Artificial intelligence</h4><div class="chips"><span>Computer vision</span><span>TensorFlow and Keras</span><span>TF Lite</span><span>OpenCV</span><span>MediaPipe</span><span>Sentence-Transformers</span><span>LLM APIs</span></div></div>
       <div><h4>Programming and web</h4><div class="chips"><span>Python</span><span>JavaScript</span><span>Node.js</span><span>HTML</span><span>CSS</span><span>Flask</span><span>Streamlit</span><span>PyQt5</span></div></div>
-      <div><h4>Data</h4><div class="chips"><span>NumPy</span><span>Pandas</span><span>Power BI</span><span>SQL</span><span>SQLite</span><span>PostgreSQL</span><span>Supabase</span><span>deck.gl</span><span>MapLibre</span></div></div>
+      <div><h4>Data</h4><div class="chips"><span>NumPy</span><span>Pandas</span><span>Power BI</span><span>SQL</span><span>SQLite</span><span>PostgreSQL</span><span>DuckDB</span><span>scikit-learn</span><span>Supabase</span><span>deck.gl</span><span>MapLibre</span></div></div>
       <div><h4>Maths</h4><div class="chips"><span>Linear algebra</span><span>Calculus</span><span>Probability and statistics</span><span>Data structures</span><span>Search and sorting algorithms</span></div></div>
       <div><h4>Tools and hardware</h4><div class="chips"><span>Git and GitHub</span><span>VS Code</span><span>Azure basics</span><span>Raspberry Pi</span><span>Python Arcade</span></div></div>
       <div><h4>Design and office</h4><div class="chips"><span>Adobe Premiere Pro</span><span>Graphic design</span><span>Word</span><span>PowerPoint</span><span>Excel</span><span>Access</span></div></div>
@@ -593,6 +651,7 @@ a.win:hover img{transform:scale(1.02)}
 
   <section class="sec two">
     <div><h3>Awards</h3><ul class="list">
+      <li><b>1st place, FinTech Fraud Detection Hackathon</b><span>Team leader, Raqib fraud detection, 114/100, out of 12 teams</span><time>Dec 2026</time></li>
       <li><b>1st place, Green Code Hackathon</b><span>Team leader, Iraq Pollution Map</span><time>Oct 2026</time></li>
       <li><b>Certificate of Appreciation, NURAI 2026</b><span>Team leader, Agent X Robotics, EmoBridge</span><time>Aug 2026</time></li>
     </ul>
@@ -615,6 +674,7 @@ a.win:hover img{transform:scale(1.02)}
     </ul></div>
     <div><h3>Projects</h3><div class="jumps">
       <button type="button" data-go="pulse">Wikipedia Pulse <small>Live data, 8 languages</small></button>
+      <button type="button" data-go="fraud">Fraud Detection <small>1st place, 114 / 100</small></button>
       <button type="button" data-go="green">Green Code <small>1st place</small></button>
       <button type="button" data-go="emo">EmoBridge <small>100 / 100</small></button>
       <button type="button" data-go="route">Baghdad Route Finder <small>Graphs and research</small></button>
@@ -630,6 +690,7 @@ a.win:hover img{transform:scale(1.02)}
   <h2 class="ph">Awards and experience</h2>
   <section class="sec two">
     <div><h3>Awards</h3><ul class="list">
+      <li><b>1st place, FinTech Fraud Detection Hackathon</b><span>Team leader, Raqib fraud detection, 114/100, out of 12 teams</span><time>Dec 2026</time></li>
       <li><b>1st place, Green Code Hackathon</b><span>Team leader, Iraq Pollution Map</span><time>Oct 2026</time></li>
       <li><b>Certificate of Appreciation, NURAI 2026</b><span>Team leader, EmoBridge, 100/100 university round</span><time>Aug 2026</time></li>
     </ul>
@@ -678,7 +739,7 @@ let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
 const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg','img/ali_portrait2.jpg'];
-const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
+const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/gc_home_en.jpg'];
 let warmed=false;
 function warm(){if(warmed)return;warmed=true;const list=LITE?ALL_IMGS.slice(0,6):ALL_IMGS;let i=0;const next=()=>{if(i>=list.length)return;const im=new Image();im.decoding='async';im.src=list[i++];setTimeout(()=>{'requestIdleCallback'in window?requestIdleCallback(next,{timeout:1500}):next()},350)};next()}
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
@@ -728,16 +789,18 @@ async function erase(el,{speed=34,live=()=>true}={}){const chs=[...el.querySelec
 const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',live:1,r:0,c:0},
  {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:1,c:0},
- {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,feat:1,r:0,c:3},
- {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about2.jpg',r:0,c:2},
  {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,feat:1,r:0,c:1},
- {id:'twin',t:'Baghdad Digital Twin',s:'City simulation',img:'img/cover_twin.jpg',live:1,r:1,c:1},
- {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,feat:1,r:0,c:4},
+ {id:'twin',t:'Baghdad Digital Twin',s:'3D city, hour by hour',img:'img/cover_twin.jpg',live:1,r:1,c:1},
+ {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about2.jpg',r:0,c:2},
  {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:2},
- {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:3},
- {id:'more',t:'More work',s:'Two smaller projects',img:'img/cover_more.jpg',r:1,c:4}
+ {id:'fraud',t:'Fraud Detection',s:'1st place · 114 / 100',img:'img/cover_fraud.jpg',live:1,feat:1,r:0,c:3},
+ {id:'cv',t:'My CV',s:'One page, PDF',img:'img/cover_cv.jpg',r:1,c:3},
+ {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,feat:1,r:0,c:4},
+ {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:4},
+ {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,feat:1,r:0,c:5},
+ {id:'more',t:'More work',s:'Two smaller projects',img:'img/cover_more.jpg',r:1,c:5}
 ];
-const CC=2;
+const CC=2.5;
 
 /* ---------- home: a curved wall of cards (desktop) or a swipe stack (phone) ---------- */
 const home=$('#home'),space=$('#space'),cam=$('#cam'),dots=$('#dots'),dim=$('#dim');
@@ -749,7 +812,7 @@ function fitWall(){fitK=1;build();if(stack)return;const tk=document.querySelecto
 function faceHTML(c){if(c.aura)return `<div class="face aura"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="txt"><em>Contact</em><b>Let’s talk</b><span>alizaid2008c@gmail.com <u>↗</u></span></div></div>`;if(c.txt)return `<div class="face ${c.orange?'orange':'dark'}${c.quiet?' quietface':''}"><div class="txt"><b>${c.txt[0]}</b><span>${c.txt[1]}</span></div></div>`;
  return `<div class="face${c.photo?' photo':''}"><img src="${c.img}" alt="" decoding="async"${c.pos?` style="object-position:${c.pos}"`:''}></div>`}
 function geom(){const rows=2;const cw=Math.round(Math.max(170,Math.min(540,W*.45,((H-240)/2-70)*1.6)*fitK)),ch=cw*10/16,R=Math.max(1000,W),step=(cw+40)/R*180/Math.PI,rowH=ch+80;G={rows,cw,ch,R,step,rowH,max:step*2.8}}
-function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id==='pulse'),...CARDS.filter(c=>c.id!=='about'&&c.id!=='pulse'&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card'+(c.live?' live':'')+(c.feat?' feat':'');b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
+function build(){geom();cam.innerHTML='';dots.innerHTML='';cards=(stack?[...CARDS.filter(c=>c.id==='about'),...CARDS.filter(c=>c.id==='fraud'),...CARDS.filter(c=>c.id==='pulse'),...CARDS.filter(c=>!['about','fraud','pulse'].includes(c.id)&&!c.x)]:CARDS.filter(c=>c.r<(G.rows||2))).map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='card'+(c.live?' live':'')+(c.feat?' feat':'');b.dataset.id=c.id;b.setAttribute('aria-label',`${c.t}, ${c.s}. Open`);
   const w=stack?Math.min(W*.74,330):G.cw;b.style.setProperty('--w',w+'px');b.style.setProperty('--fdl',(-i*.7)+'s');
   b.innerHTML=`<div class="fl">${faceHTML(c)}<div class="lab"><span>${c.t}${c.feat?'<em class="ftl">Featured</em>':''}</span><small>${c.s}</small></div></div>`;
   b.addEventListener('click',()=>{if(stack&&i!==active){setActive(i);return}openPage(i)});
@@ -775,7 +838,7 @@ space.addEventListener('wheel',e=>{if(stack)return;e.preventDefault();C.toff=Mat
 function loop(){if(camOn&&!stack){const k=reduce?1:.08;C.off+=(C.toff-C.off)*k;C.ry+=(C.px*7-C.ry)*k;C.rx+=(-C.py*5-C.rx)*k;
   cam.style.transform=`translateZ(${G.R.toFixed(0)}px) rotateX(${C.rx.toFixed(2)}deg) rotateY(${(C.off+C.ry).toFixed(2)}deg)`}else if(stack)cam.style.transform='';requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-(()=>{const items=['1st place · Green Code Hackathon 2026','100 / 100 · NURAI 2026','Team leader · The Logitro · 1st place','Team leader · Agent X Robotics · 100 / 100','Python','TensorFlow','OpenCV','MediaPipe','Node.js','Power BI','Supabase','deck.gl','Raspberry Pi','Huawei ICT Academy','University of Baghdad · College of AI'];const h=items.map(t=>`<span>${t}</span><b>✦</b>`).join('');$('.tick .tr').innerHTML=h+h})();
+(()=>{const items=['1st place · FinTech Fraud Detection Hackathon 2026','Team leader · Fraud Detection · 114 / 100','1st place · Green Code Hackathon 2026','100 / 100 · NURAI 2026','Team leader · The Logitro · 1st place','Team leader · Agent X Robotics · 100 / 100','Python','TensorFlow','OpenCV','MediaPipe','Node.js','Power BI','Supabase','deck.gl','Raspberry Pi','Huawei ICT Academy','University of Baghdad · College of AI'];const h=items.map(t=>`<span>${t}</span><b>✦</b>`).join('');$('.tick .tr').innerHTML=h+h})();
 function paintHint(){return;$('#hint').textContent=stack?'Swipe or use the arrows · tap the front card to open':'Drag or scroll to turn the wall · click any card'}
 function showHome(fromIntro){home.classList.add('on');stack=W<760;home.classList.toggle('stackmode',stack);paintHint();C.off=C.toff=0;fitWall();camOn=true;C.off=C.toff=0;
  if(reduce)return;
@@ -880,7 +943,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(650);if(!live())return;
  /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
- const ORB=['img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg'];
+ const ORB=['img/fraud_checker.jpg','img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg'];
  fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
@@ -933,7 +996,7 @@ function mountGate(){const old=$('#gate');if(old)old.remove();document.body.inse
   /* browsers keep sound locked until the first click: if it is still locked, ask for one so the opener is never silent */
   try{if(A.ctx&&A.ctx.state!=='running')await Promise.race([A.ctx.resume(),sleep(350)])}catch(_){}
   if(gate!==me)return;
-  if(reduce||!A.ctx||A.ctx.state==='running')enter();else{gate.classList.add('ready','needclick');tx.textContent='Click to start';['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(gate===me)enter()},{once:true}))}},reduce?0:300)});
+  if(reduce||!A.ctx||A.ctx.state==='running')enter();else{gate.classList.add('ready','needclick');tx.textContent='Click to start';['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(gate===me&&document.body.contains(me))enter()},{once:true}))}},reduce?0:300)});
  go.addEventListener('click',enter)}
 async function enter(){try{await enter_()}catch(e){console.warn('opener error, skipping',e);const g=$('#gate');if(g)g.remove();if(!intro.classList.contains('on'))playIntro()}}
 async function enter_(){if(entered||!go||go.disabled)return;entered=true;A.on=true;{const c0=audio();if(c0&&c0.state!=='running'){try{await Promise.race([c0.resume(),sleep(400)])}catch(_){}}}paintSnd();syncHint();const g=gate,q=s=>g.querySelector(s);
