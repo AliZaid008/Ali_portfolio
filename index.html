@@ -346,6 +346,7 @@ a.win:hover img{transform:scale(1.02)}
 @media(max-width:600px){.facts2{flex-direction:column;gap:8px}.facts2 i{display:none}.tc.r{display:none}}
 
 #gate .play,#gate .g-l2{display:none}
+#gate.needclick .play,#gate.needclick .g-l2{display:block}
 #gate .g-l1{margin:0}
 .facts2 span,.facts2 i{opacity:0}
 .lite .floor,.lite .grain,.lite #grain{animation:none}
@@ -928,10 +929,14 @@ unlock();
 function mountGate(){const old=$('#gate');if(old)old.remove();document.body.insertAdjacentHTML('afterbegin',GATE_HTML);gate=$('#gate');go=$('#enter');entered=false;
  const ring=$('#ldRing'),tx=$('#ldTxt'),C2=2*Math.PI*46;ring.style.strokeDasharray=C2;const paint=()=>{const p=loaded/IMGS.length;ring.style.strokeDashoffset=C2*(1-p);tx.textContent=p<1?`Loading ${Math.round(p*100)}%`:''};paint();
  const me=gate;const whenVisible=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
- ready.then(whenVisible).then(()=>{paint();setTimeout(()=>{if(gate!==me)return;go.disabled=false;enter()},reduce?0:300)});
+ ready.then(whenVisible).then(()=>{paint();setTimeout(async()=>{if(gate!==me)return;go.disabled=false;
+  /* browsers keep sound locked until the first click: if it is still locked, ask for one so the opener is never silent */
+  try{if(A.ctx&&A.ctx.state!=='running')await Promise.race([A.ctx.resume(),sleep(350)])}catch(_){}
+  if(gate!==me)return;
+  if(reduce||!A.ctx||A.ctx.state==='running')enter();else{gate.classList.add('ready','needclick');tx.textContent='Click to start';['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(gate===me)enter()},{once:true}))}},reduce?0:300)});
  go.addEventListener('click',enter)}
 async function enter(){try{await enter_()}catch(e){console.warn('opener error, skipping',e);const g=$('#gate');if(g)g.remove();if(!intro.classList.contains('on'))playIntro()}}
-async function enter_(){if(entered||!go||go.disabled)return;entered=true;A.on=true;audio();paintSnd();syncHint();const g=gate,q=s=>g.querySelector(s);
+async function enter_(){if(entered||!go||go.disabled)return;entered=true;A.on=true;{const c0=audio();if(c0&&c0.state!=='running'){try{await Promise.race([c0.resume(),sleep(400)])}catch(_){}}}paintSnd();syncHint();const g=gate,q=s=>g.querySelector(s);
  if(reduce){g.remove();playIntro();return}
  g.classList.add('run');sfx.key('');
  const T=(el,k,o)=>q(el).animate(k,Object.assign({fill:'forwards'},o));
