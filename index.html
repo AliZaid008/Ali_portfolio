@@ -349,7 +349,7 @@ a.win:hover img{transform:scale(1.02)}
 #gate .g-l1{margin:0}
 .facts2 span,.facts2 i{opacity:0}
 .lite .floor,.lite .grain,.lite #grain{animation:none}
-.lite .rays{display:none}
+.lite .rays{display:none}.lite .face.aura i{animation:none;filter:none;opacity:.55}.lite #ring,.lite #icard,.lite #fly .fc:not(.hero){will-change:auto}.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .lite .card .fl{animation:none}
 
 /* live badge on the wall, quiet card for smaller work */
@@ -678,7 +678,8 @@ let W=innerWidth,H=innerHeight;
 /* preload every picture so the intro never stutters */
 const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg','img/ali_portrait2.jpg'];
 const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/twin_heat.jpg','img/gc_home_en.jpg'];
-const KEEP=[];ALL_IMGS.forEach(src=>{const i=new Image();i.decoding='async';i.src=src;KEEP.push(i)});
+let warmed=false;
+function warm(){if(warmed)return;warmed=true;const list=LITE?ALL_IMGS.slice(0,6):ALL_IMGS;let i=0;const next=()=>{if(i>=list.length)return;const im=new Image();im.decoding='async';im.src=list[i++];setTimeout(()=>{'requestIdleCallback'in window?requestIdleCallback(next,{timeout:1500}):next()},350)};next()}
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
 const ready=Promise.race([Promise.all(IMGS.map(src=>{const i=new Image();i.src=src;return Promise.race([i.decode().catch(()=>{}),sleep(5000)]).then(onLoad)})),sleep(6000).then(()=>{loaded=IMGS.length})]);
 /* lighter effects on phones and low-power devices so the intro never runs out of memory */
@@ -840,7 +841,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  [s1,s2,s3,bm,fly,s6].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=0});[w1,w6,bt].forEach(e=>{e.innerHTML='';e.getAnimations().forEach(a=>a.cancel())});
  const pw=Math.min(W*.5,680),ph=pw*10/16,step=26,R=(pw+28)/(2*Math.tan(step*Math.PI/360));
  ring.getAnimations().forEach(a=>a.cancel());ic.getAnimations().forEach(a=>a.cancel());ic.style.opacity=0;
- ring.innerHTML=IMGS.slice(0,8).map((src,i)=>`<div class="pn" style="width:${pw}px;height:${ph}px;margin:${-ph/2}px 0 0 ${-pw/2}px;transform:rotateY(${(i-2)*step}deg) translateZ(${R}px)"><img src="${src}" alt="" decoding="sync" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
+ ring.innerHTML=IMGS.slice(0,8).map((src,i)=>`<div class="pn" style="width:${pw}px;height:${ph}px;margin:${-ph/2}px 0 0 ${-pw/2}px;transform:rotateY(${(i-2)*step}deg) translateZ(${R}px)"><img src="${src}" alt="" decoding="async" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  ring.style.transform=`translateZ(${-R-600}px) rotateY(${step*1.5}deg)`;
  ring.querySelectorAll('img').forEach(im=>{im.decode&&im.decode().catch(()=>{})});
  /* 1: typed on white: Welcome, erased, then "to my Portfolio" */
@@ -900,9 +901,9 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  sfx.shimmer(.05);await sleep(1150);if(!live())return;c6&&c6.remove();
  endIntro()}
 function endIntro(){if(!intro.classList.contains('on')&&!$('#gate')&&home.classList.contains('on'))return;const g0=$('#gate');if(g0)g0.remove();run++;const myRun=run;waveOn=false;try{localStorage.setItem('ah_seen','1')}catch(_){}
- const fin=()=>{if(myRun!==run)return;intro.classList.remove('on');intro.getAnimations().forEach(a=>a.cancel());intro.style.opacity='';[...intro.querySelectorAll('.sc')].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=0})};
+ const fin=()=>{if(myRun!==run)return;intro.classList.remove('on');{const r_=$('#ring'),f_=$('#flyst');if(r_)r_.innerHTML='';if(f_)f_.innerHTML=''}intro.getAnimations().forEach(a=>a.cancel());intro.style.opacity='';[...intro.querySelectorAll('.sc')].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=0})};
  if(!reduce){intro.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.08)'}],{duration:600,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'}).onfinish=fin}else fin();
- showHome(true)}
+ showHome(true);setTimeout(warm,1500)}
 $('#skip').addEventListener('click',()=>{sfx.whoosh(.4,true,.15);endIntro()});
 addEventListener('keydown',e=>{if(intro.classList.contains('on')&&e.key==='Escape')endIntro()});
 $('#replay').addEventListener('click',()=>{if(page.classList.contains('on')||$('#gate'))return;intro.getAnimations().forEach(a=>a.cancel());run++;waveOn=false;sfx.whoosh(.5,false,.15);mountGate()});
@@ -988,6 +989,10 @@ let introT0=performance.now();
 const busyIntro=()=>!!$('#gate')||intro.classList.contains('on');
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&busyIntro()&&entered)introT0=-1e9;else if(!document.hidden&&busyIntro()&&introT0<0)endIntro()});
 setInterval(()=>{if(!busyIntro()){introT0=performance.now();return}if(performance.now()-introT0>45000)endIntro()},2000);
+/* free sound and animation memory before a reload or navigation */
+addEventListener('pagehide',()=>{try{run++;waveOn=false;A.ctx&&A.ctx.close()}catch(_){}try{intro.getAnimations().forEach(a=>a.cancel())}catch(_){}});
+/* if the device cannot keep up, drop the heavy effects, and leave the intro if it is still struggling */
+(()=>{let last=performance.now(),slow=0,n=0,sum=0;const tick=t=>{const d=t-last;last=t;if(!document.hidden&&d<500){sum+=d;n++}if(n>=90){const avg=sum/n;n=0;sum=0;if(avg>38){slow++;document.documentElement.classList.add('lite');if(slow>=3&&busyIntro()&&!$('#gate'))endIntro()}else slow=Math.max(0,slow-1)}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
 }
 </script>
 </body>
