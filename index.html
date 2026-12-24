@@ -550,6 +550,25 @@ a.win:hover img{transform:scale(1.02)}
   <div class="links"><a class="quiet" href="https://alizaid008.github.io/Baghdad-Route-Finder/" target="_blank" rel="noopener">Open the live app ↗</a><a class="quiet" href="https://github.com/AliZaid008/Baghdad-Route-Finder" target="_blank" rel="noopener">Code and research on GitHub ↗</a></div>
 </div></template>
 
+<template id="t-fixtrack"><div class="pg">
+  <p class="pk">Database Systems course, December 2026</p>
+  <h2 class="ph">FixTrack</h2>
+  <p class="pl">A repair shop database you can walk through. Every ticket is a device on a 3D workshop floor. Drag it to the next station and the database writes the history, starts the warranty, takes parts off the shelf and picks the cheapest supplier for the next order.</p>
+  <div class="win" style="margin-bottom:20px"><div class="wb"><i></i><i></i><i></i><span>FixTrack · the workshop floor</span></div><img src="img/fixtrack.jpg" alt="The 3D workshop: six stations with phones, laptops and consoles on them, technicians at work, shelves of parts and a delivery van" width="1440" height="900" loading="eager"></div>
+  <div class="facts"><div><b class="or">14</b><span>tables, joined by 17 foreign keys</span></div><div><b>5</b><span>triggers that enforce the shop’s rules</span></div><div><b>8</b><span>views behind the charts and warnings</span></div><div><b>2,700+</b><span>rows of made-up sample data</span></div></div>
+  <div class="g2 crop">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>The schema as a machine: tubes are foreign keys</span></div><img src="img/fixtrack_machine.jpg" alt="Fourteen brass plates, one per table, joined by glass tubes in front of turning gears" width="1440" height="900" loading="eager"></div>
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>What the data says about the suppliers</span></div><img src="img/fixtrack_insights.jpg" alt="The insights page: the cheapest supplier is also the one whose parts fail most often" width="1440" height="900" loading="eager"></div>
+  </div>
+  <div class="cols3">
+    <div><h4>Rules live in the database</h4><ul><li>No repair can use more parts than there are</li><li>Delivery opens a 90-day warranty</li><li>Low stock suggests its own order</li></ul></div>
+    <div><h4>Two ways to run it</h4><ul><li>Flask and MySQL on a computer</li><li>The same schema in SQLite, inside the browser</li></ul></div>
+    <div><h4>Ask it yourself</h4><ul><li>Press a table to see its rows</li><li>Write SQL on the live site</li></ul></div>
+  </div>
+  <div class="chips"><span>MySQL</span><span>Triggers</span><span>Stored procedures</span><span>Python</span><span>Flask</span><span>SQLite in WebAssembly</span><span>three.js</span></div>
+  <div class="links"><a class="quiet" href="https://alizaid008.github.io/fixtrack/" target="_blank" rel="noopener">Open the live shop ↗</a><a class="quiet" href="https://github.com/AliZaid008/fixtrack" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+</div></template>
+
 <template id="t-emo"><div class="pg">
   <p class="pk"><b>100 / 100</b> in the university round, NURAI 2026</p>
   <h2 class="ph">EmoBridge</h2>
@@ -595,7 +614,17 @@ a.win:hover img{transform:scale(1.02)}
 <template id="t-more"><div class="pg">
   <p class="pk">Smaller projects</p>
   <h2 class="ph">More work</h2>
-  <p class="pl">Two smaller projects. Both need a server, so there is no live version here: screenshots, and the code where it is public.</p>
+  <p class="pl">Three smaller projects, with screenshots and the code where it is public.</p>
+  <div class="mrow">
+    <div class="win"><div class="wb"><i></i><i></i><i></i><span>EmoBridge · parent dashboard</span></div><img src="img/emo2.jpg" alt="EmoBridge parent dashboard with sample sessions, badges and scores" width="1440" height="900" loading="lazy"></div>
+    <div>
+      <p class="pk"><b>100 / 100</b> in the university round, NURAI 2026</p>
+      <h3>EmoBridge</h3>
+      <p>A robot that helps children with autism recognise emotions. I led Agent X Robotics. A small neural network reads seven emotions on a Raspberry Pi 4, and every session stays on the device.</p>
+      <div class="chips"><span>Python</span><span>TensorFlow Lite</span><span>OpenCV</span><span>PyQt5</span><span>Raspberry Pi</span></div>
+      <div class="links"><a class="quiet" href="https://alizaid008.github.io/emobridge-project/" target="_blank" rel="noopener">Open the site ↗</a><a class="quiet" href="https://github.com/AliZaid008/EmoBridge-Robot" target="_blank" rel="noopener">Robot code ↗</a></div>
+    </div>
+  </div>
   <div class="mrow">
     <div class="win"><div class="wb"><i></i><i></i><i></i><span>SilentVoice · semantic gesture search</span></div><img src="img/silent.jpg" alt="SilentVoice home: search box for what you want to say, quick phrases and featured gesture pairs" width="1440" height="900" loading="lazy"></div>
     <div>
@@ -676,7 +705,7 @@ a.win:hover img{transform:scale(1.02)}
       <button type="button" data-go="pulse">Wikipedia Pulse <small>Live data, 8 languages</small></button>
       <button type="button" data-go="fraud">Fraud Detection <small>1st place, 114 / 100</small></button>
       <button type="button" data-go="green">Green Code <small>1st place</small></button>
-      <button type="button" data-go="emo">EmoBridge <small>100 / 100</small></button>
+      <button type="button" data-go="fixtrack">FixTrack <small>A database you can walk through</small></button>
       <button type="button" data-go="route">Baghdad Route Finder <small>Graphs and research</small></button>
       <button type="button" data-go="twin">Baghdad Digital Twin</button>
       <button type="button" data-go="living">Living Building</button>
@@ -738,8 +767,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
-const IMGS=['img/emo2.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg','img/ali_portrait2.jpg'];
-const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_emo.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more.jpg','img/gc_home_en.jpg'];
+const IMGS=['img/fixtrack.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg','img/ali_portrait2.jpg'];
+const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_fixtrack.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more3.jpg','img/gc_home_en.jpg'];
 let warmed=false;
 function warm(){if(warmed)return;warmed=true;const list=LITE?ALL_IMGS.slice(0,6):ALL_IMGS;let i=0;const next=()=>{if(i>=list.length)return;const im=new Image();im.decoding='async';im.src=list[i++];setTimeout(()=>{'requestIdleCallback'in window?requestIdleCallback(next,{timeout:1500}):next()},350)};next()}
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
@@ -788,17 +817,17 @@ async function erase(el,{speed=34,live=()=>true}={}){const chs=[...el.querySelec
 /* ---------- data ---------- */
 const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/cover_green.jpg',live:1,r:0,c:0},
- {id:'emo',t:'EmoBridge',s:'100 / 100',img:'img/cover_emo.jpg',live:1,r:1,c:0},
+ {id:'fixtrack',t:'FixTrack',s:'3D database',img:'img/cover_fixtrack.jpg',live:1,feat:1,r:1,c:3},
  {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/cover_pulse.jpg',live:1,feat:1,r:0,c:1},
  {id:'twin',t:'Baghdad Digital Twin',s:'3D city, hour by hour',img:'img/cover_twin.jpg',live:1,r:1,c:1},
  {id:'about',t:'About me',s:'Skills and record',img:'img/cover_about2.jpg',r:0,c:2},
  {id:'awards',t:'Awards',s:'And certificates',img:'img/cover_awards.jpg',r:1,c:2},
  {id:'fraud',t:'Fraud Detection',s:'1st place · 114 / 100',img:'img/cover_fraud.jpg',live:1,feat:1,r:0,c:3},
- {id:'cv',t:'My CV',s:'One page, PDF',img:'img/cover_cv.jpg',r:1,c:3},
+ {id:'cv',t:'My CV',s:'One page, PDF',img:'img/cover_cv.jpg',r:1,c:0},
  {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,feat:1,r:0,c:4},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:4},
  {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,feat:1,r:0,c:5},
- {id:'more',t:'More work',s:'Two smaller projects',img:'img/cover_more.jpg',r:1,c:5}
+ {id:'more',t:'More work',s:'Three smaller projects',img:'img/cover_more3.jpg',r:1,c:5}
 ];
 const CC=2.5;
 
@@ -943,7 +972,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(650);if(!live())return;
  /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
- const ORB=['img/fraud_checker.jpg','img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/emo2.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg'];
+ const ORB=['img/fraud_checker.jpg','img/route.jpg','img/twin.jpg','img/gc_map_en.jpg','img/fixtrack.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg'];
  fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/cover_pulse.jpg'"></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
