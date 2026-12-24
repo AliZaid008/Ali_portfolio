@@ -1012,10 +1012,10 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  await sleep(250);if(!live())return;
  await type(bt,[{t:'Got a project in '},{t:'mind?',cls:'or'}],{speed:32,live});if(!live())return;
  await sleep(650);if(!live())return;
- /* 5: Pulse lands in the centre, then the other projects take their places around it one by one.
+ /* 5: the latest project lands in the centre, then the other projects take their places around it one by one.
     Every card has its own slot on an ellipse, so nothing overlaps; the ring drifts slowly and the cards stay upright. */
- const ORB=['img/fraud_checker.jpg','img/route2.jpg','img/twin.jpg','img/gc_map_en.jpg','img/fixtrack.jpg','img/living_night.jpg','img/route_insights.jpg','img/twin_home.jpg'];
- fs.innerHTML=`<div class="fc hero"><img src="img/pulse.jpg" alt=""><span class="fl">Latest · Wikipedia Pulse</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/film_pulse.jpg'"></div>`).join('');
+ const ORB=['img/fraud_checker.jpg','img/route2.jpg','img/twin.jpg','img/gc_map_en.jpg','img/pulse.jpg','img/living_night.jpg','img/route_insights.jpg','img/twin_home.jpg'];
+ fs.innerHTML=`<div class="fc hero"><img src="img/fixtrack.jpg" alt=""><span class="fl">Latest · FixTrack</span></div>`+ORB.map(src=>`<div class="fc"><img src="${src}" alt="" onerror="this.onerror=null;this.src='img/film_pulse.jpg'"></div>`).join('');
  fly.style.opacity=1;bm.style.opacity=0;sfx.whoosh(.6,true,.18);
  const [hero,...orb]=fs.children,n=orb.length,rx=Math.min(W*.36,620),ry=Math.min(H*.33,300),t0=performance.now();orbitOn=true;
  orb.forEach(el=>{el.style.opacity=0});
