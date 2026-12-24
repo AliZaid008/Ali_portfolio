@@ -768,7 +768,7 @@ let W=innerWidth,H=innerHeight;
 
 /* preload every picture so the intro never stutters */
 const IMGS=['img/fixtrack.jpg','img/route.jpg','img/pulse.jpg','img/twin.jpg','img/gc_map_en.jpg','img/living_en.jpg','img/cover_awards.jpg','img/cover_about2.jpg','img/ali_portrait2.jpg'];
-const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_fixtrack.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/cover_more3.jpg','img/gc_home_en.jpg'];
+const ALL_IMGS=['img/cover_pulse.jpg','img/pulse_spikes.jpg','img/pulse_sql.jpg','img/cover_route.jpg','img/route_compare.jpg','img/route_closure.jpg','img/cover_green.jpg','img/cover_fixtrack.jpg','img/cover_about2.jpg','img/cover_twin.jpg','img/cover_living.jpg','img/cover_awards.jpg','img/film_more.jpg','img/gc_home_en.jpg'];
 let warmed=false;
 function warm(){if(warmed)return;warmed=true;const list=LITE?ALL_IMGS.slice(0,6):ALL_IMGS;let i=0;const next=()=>{if(i>=list.length)return;const im=new Image();im.decoding='async';im.src=list[i++];setTimeout(()=>{'requestIdleCallback'in window?requestIdleCallback(next,{timeout:1500}):next()},350)};next()}
 let loaded=0;const onLoad=()=>{loaded++;const p=Math.round(loaded/IMGS.length*100),bar=document.getElementById('ldBar'),tx=document.getElementById('ldTxt');if(bar)bar.style.transform=`scaleX(${p/100})`;if(tx)tx.textContent=`Loading ${p}%`};
@@ -827,7 +827,7 @@ const CARDS=[
  {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/cover_route.jpg',live:1,feat:1,r:0,c:4},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:4},
  {id:'living',t:'Living Building',s:'Competition',img:'img/cover_living.jpg',live:1,feat:1,r:0,c:5},
- {id:'more',t:'More work',s:'Three smaller projects',img:'img/cover_more3.jpg',r:1,c:5}
+ {id:'more',t:'More work',s:'Three smaller projects',img:'img/film_more.jpg',r:1,c:5}
 ];
 const CC=2.5;
 
