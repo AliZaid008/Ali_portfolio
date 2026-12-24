@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Hamandi</title>
 <meta name="description" content="Ali Hamandi, AI and Big Data student in Baghdad. Built and led Green Code, the 1st-place Iraq Pollution Map, and EmoBridge, 100/100 at NURAI 2026.">
-<meta name="theme-color" content="#170705">
+<meta name="theme-color" content="#0f0a08">
 <link rel="preload" href="fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-italic.woff2) format("woff2");font-style:italic;font-weight:500;font-display:block}
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* One film from the first frame to the last page: oxblood ground, Baghdad's real streets in copper, ivory type.
-   Bodoni Moda italic speaks, Geist informs. The same street map moves behind the opening, the scenes, the wall and the pages. */
+/* The opening is a film: oxblood ground, Baghdad's real streets in copper, ivory type. Then the lights go down and the work brings the colour.
+   Bodoni Moda italic speaks, Geist informs. The streets return only where a light runs along them, on Contact and on the Route Finder. */
 :root{color-scheme:dark;--bg:#170705;--ink:#fbf1e4;--mute:#cdb09a;--dim:#b08d76;--line:rgba(251,241,228,.12);--or:#d98a52;--or2:#e9b48c;--on-or:#210a06;--panel:#1c0906;--r:14px;--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.76,0,.24,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -179,7 +179,7 @@ a.win:hover img{transform:scale(1.02)}
 
 /* v4.1 */
 #gate .enter{position:relative;min-width:180px;min-height:56px;font-size:18px;border-radius:14px;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,129,79,.5)}50%{box-shadow:0 0 0 14px rgba(201,129,79,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,129,76.5,.5)}50%{box-shadow:0 0 0 14px rgba(201,129,79,0)}}
 #gate .sn{display:block;margin-top:16px;font-size:14px;color:var(--dim)}
 #gate h1{animation:rise .9s var(--eo) both}
 .words{white-space:pre}
@@ -350,7 +350,7 @@ a.win:hover img{transform:scale(1.02)}
 @media(max-width:760px){.mrow{grid-template-columns:1fr;gap:16px}}
 
 /* featured: the three strongest projects */
-.card.feat .face{box-shadow:0 0 0 1.5px rgba(255,170,110,.95),0 0 46px rgba(201,129,79,.5),0 40px 70px -30px rgba(0,0,0,.9)}
+.card.feat .face{box-shadow:0 0 0 1.5px rgba(255,170,110,.95),0 0 46px rgba(201,129,76.5,.5),0 40px 70px -30px rgba(0,0,0,.9)}
 .lab small{white-space:nowrap}.lab .ftl{display:flex;width:max-content;align-items:center;gap:.45em;margin:.55em 0 0;font-style:normal;font-size:.62em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;padding:.42em .8em;border-radius:99px;background:rgba(201,129,79,.16);color:#ffb68a;box-shadow:inset 0 0 0 1px rgba(255,130,70,.55)}
 .lab .ftl:before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--or);box-shadow:0 0 6px var(--or)}
 
@@ -430,6 +430,22 @@ a.win:hover img{transform:scale(1.02)}
 .play .rp{filter:none}.play{background:none}
 @media(max-width:600px){.bar .me{font-size:24px}#s2 .icap.bot{flex-direction:column;gap:4px}#s2 .icap i{display:none}#icard{font-size:9.4vw}#beam .t{font-size:8.3vw}#beam .t{white-space:pre-wrap;display:block;text-align:center;top:42%;padding:0 6vw}}
 @media(prefers-reduced-motion:reduce){.vel .mv{animation:none!important}}
+
+/* after the opening the lights go down: a quiet dark room, and the projects bring the colour */
+.vel,#home,#intro{background:#0f0a08}.sc.white#s6{background:radial-gradient(circle at 50% 45%,#f9f0e2,#e6d2b8)}
+#home .vp{opacity:.75}
+.face,.card:has(.aura) .face{box-shadow:0 0 0 1px rgba(251,241,228,.16),0 34px 60px -20px #000}
+.card.feat .face{box-shadow:0 0 0 1.5px rgba(251,241,228,.42),0 34px 60px -20px #000}
+.card:hover .face,.card:focus-visible .face{box-shadow:0 0 0 2px #fbf1e4,0 0 0 9px rgba(15,10,8,.7),0 0 0 10px rgba(251,241,228,.35),0 60px 90px -28px #000}
+.lab small,.fnote,.tick .tr,.bar .me small{color:#b9aca0}.tick .tr b{color:#a5663c}.mark{display:none}
+#spot{background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(251,225,200,.07),transparent 70%)}
+.tool,.snav button{background:rgba(15,10,8,.6)}
+#ring .pn,#fly .fc{box-shadow:0 0 0 1.5px rgba(251,241,228,.4),0 26px 60px rgba(0,0,0,.6)}#ring .pn:after,#fly .fc:after{display:none}#fly .fc.hero{box-shadow:0 0 0 2px #fbf1e4,0 40px 90px rgba(0,0,0,.75)}
+#s2 .icap{color:#d9cbbd}
+#page{--tint:#3a2a22;background:radial-gradient(100% 85vh at 20% 0,var(--tint),transparent),#120c0a}
+#page .ptop{background:#120c0a}.win,.shot,.cmp,.about .por,.pg:not(.pc) .about .por{border-color:rgba(251,241,228,.2);background:#1b1310;box-shadow:0 40px 80px -30px #000}
+.win .wb{background:#1b1310;color:#b9aca0}.win .wb i{background:#4a3c33}.chips span,.mails>div{background:rgba(251,241,228,.06)}
+.pk,.facts span,.list span,.mails span,.skills h4{color:#c9bcaf}.pk b,.facts b.or{color:#fbf1e4}.list time{color:#a99c90}
 </style>
 </head>
 <body>
@@ -848,16 +864,18 @@ const CARDS=[
  {id:'green',t:'Green Code',s:'1st place',img:'img/film_green.jpg',live:1,r:0,c:0},
  {id:'fixtrack',t:'FixTrack',s:'3D database',img:'img/film_fixtrack.jpg',live:1,feat:1,r:1,c:3},
  {id:'pulse',t:'Wikipedia Pulse',s:'Live data, 8 languages',img:'img/film_pulse.jpg',live:1,feat:1,r:0,c:1},
- {id:'twin',t:'Baghdad Digital Twin',s:'3D city, hour by hour',img:'img/film_twin.jpg',live:1,r:1,c:1},
+ {id:'twin',t:'Baghdad Digital Twin',s:'3D city, hour by hour',img:'img/film_twin.jpg',live:1,r:1,c:0},
  {id:'about',t:'About me',s:'Skills and record',img:'img/film_about.jpg',r:0,c:2},
  {id:'awards',t:'Awards',s:'And certificates',img:'img/film_awards.jpg',r:1,c:2},
  {id:'fraud',t:'Fraud Detection',s:'1st place · 114 / 100',img:'img/film_fraud.jpg',live:1,feat:1,r:0,c:3},
- {id:'cv',t:'My CV',s:'One page, PDF',img:'img/film_cv.jpg',r:1,c:0},
+ {id:'cv',t:'My CV',s:'One page, PDF',img:'img/film_cv.jpg',r:1,c:1},
  {id:'route',t:'Baghdad Route Finder',s:'Graphs and research',img:'img/film_route.jpg',live:1,feat:1,r:0,c:4},
  {id:'contact',t:'Contact',s:'Let’s talk',aura:true,r:1,c:4},
  {id:'living',t:'Living Building',s:'A college floor in 3D',img:'img/film_living.jpg',live:1,feat:1,r:0,c:5},
  {id:'more',t:'More work',s:'Three smaller projects',img:'img/film_more.jpg',r:1,c:5}
 ];
+/* each project lights its own page */
+const TINT={green:'#1c5a43',fixtrack:'#7a581e',pulse:'#8a3f1e',twin:'#27497b',about:'#5d4b3d',awards:'#5a2015',fraud:'#742236',cv:'#54483a',route:'#175168',living:'#4c5b33',more:'#474060',contact:'#5a2015'};
 const CC=2.5;
 
 /* ---------- home: a curved wall of cards (desktop) or a swipe stack (phone) ---------- */
@@ -898,7 +916,7 @@ function loop(){if(camOn&&!stack){const k=reduce?1:.08;C.off+=(C.toff-C.off)*k;C
 requestAnimationFrame(loop);
 (()=>{const items=['1st place · FinTech Fraud Detection Hackathon 2026','Team leader · Fraud Detection · 114 / 100','1st place · Green Code Hackathon 2026','100 / 100 · NURAI 2026','Team leader · The Logitro · 1st place','Team leader · Agent X Robotics · 100 / 100','Python','TensorFlow','OpenCV','MediaPipe','Node.js','Power BI','Supabase','deck.gl','Raspberry Pi','Huawei ICT Academy','University of Baghdad · College of AI'];const h=items.map(t=>`<span>${t}</span><b>✦</b>`).join('');$('.tick .tr').innerHTML=h+h})();
 function paintHint(){return;$('#hint').textContent=stack?'Swipe or use the arrows · tap the front card to open':'Drag or scroll to turn the wall · click any card'}
-function ground(){film.velvet($('#home .vg'),.27);film.pulse($('#home .vp'),()=>home.classList.contains('on')&&!page.classList.contains('on'),11,.55);cam.querySelectorAll('.door canvas').forEach(film.door)}
+function ground(){film.velvet($('#home .vg'),0,true,true);film.pulse($('#home .vp'),()=>home.classList.contains('on')&&!page.classList.contains('on'),6.5,.5);cam.querySelectorAll('.door canvas').forEach(film.door)}
 function showHome(fromIntro){home.classList.add('on');film.bars();setTimeout(()=>home.classList.add('open'),fromIntro?450:60);stack=W<760;home.classList.toggle('stackmode',stack);paintHint();C.off=C.toff=0;fitWall();ground();camOn=true;C.off=C.toff=0;
  if(reduce)return;
  const order=cards.map((k,i)=>[i,stack?Math.abs(i-active):Math.abs(k.c.c-CC)+k.c.r*.5]).sort((a,b)=>a[1]-b[1]);
@@ -916,12 +934,13 @@ function rectOf(i){return cards[i].el.querySelector('.face').getBoundingClientRe
 function fill(c){pTitle.textContent=c.t;pBody.innerHTML='';pBody.appendChild($('#t-'+(c.tpl||c.id)).content.cloneNode(true));wire(pBody);page.scrollTop=0;
  if(c.aura)pCover.style.background='radial-gradient(60% 70% at 50% 50%,#fbf3e6,#e6d2b8)';else if(c.img){pCover.style.background=`#111 url(${c.img}) 50% 50%/cover no-repeat`}else pCover.style.background=c.orange?'var(--or)':'#151513'}
 async function openPage(i){if(busy||openIdx>=0)return;busy=true;openIdx=i;const c=cards[i].c,r=rectOf(i);sfx.open();fill(c);
- page.classList.add('on');film.velvet($('#pstreets'),.55,false);const pg=pBody.querySelector('.pg');
+ page.classList.add('on');streetsFor(c);const pg=pBody.querySelector('.pg');
  if(!reduce){pCover.style.opacity=1;dim.animate([{opacity:0},{opacity:1}],{duration:500,fill:'forwards'});
   const safe=setTimeout(()=>pg.classList.add('in'),900);
   await page.animate([{transform:`translate(${r.left}px,${r.top}px) scale(${r.width/W},${r.height/H})`,borderRadius:'60px'},{transform:'none',borderRadius:'0px'}],{duration:720,easing:'cubic-bezier(.76,0,.24,1)'}).finished.catch(()=>{});clearTimeout(safe);
   pCover.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'}).onfinish=()=>{pCover.style.opacity=0}}
  pg.classList.add('in');$('#pClose').focus({preventScroll:true});busy=false}
+function streetsFor(c){const on=c.id==='contact'||c.id==='route',m=$('#pstreets');m.style.display=on?'':'none';page.style.setProperty('--tint',TINT[c.id]||'#3a2a22');if(on)film.velvet(m,.6,false)}
 function clearDim(){dim.getAnimations().forEach(a=>a.cancel());dim.style.opacity=''}
 async function closePage(){if(busy||openIdx<0)return;busy=true;const i=openIdx;sfx.close();
  try{if(!reduce){page.scrollTo({top:0});pCover.getAnimations().forEach(a=>a.cancel());await pCover.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'}).finished;
@@ -937,7 +956,7 @@ home.addEventListener('pointerdown',()=>{if(!page.classList.contains('on')&&!bus
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!page.classList.contains('on')&&!busy)clearDim()});
 /* jump from one page to another without going back to the wall */
 function jump(id){const i=cards.findIndex(k=>k.c.id===id&&!k.c.x);if(i<0||busy)return;openIdx=i;sfx.whoosh(.35,true,.14);
- pBody.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px)'}],{duration:180}).onfinish=()=>{fill(cards[i].c);const pg=pBody.querySelector('.pg');if(pg)pg.classList.add('in')}}
+ pBody.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px)'}],{duration:180}).onfinish=()=>{fill(cards[i].c);streetsFor(cards[i].c);const pg=pBody.querySelector('.pg');if(pg)pg.classList.add('in')}}
 $('#pClose').addEventListener('click',closePage);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('on'))closePage()});
 function wire(root){const cmp=root.querySelector('.cmp');if(cmp){const r=cmp.querySelector('input');r.addEventListener('input',()=>cmp.style.setProperty('--x',r.value+'%'))}
@@ -954,7 +973,7 @@ function shake(){if(reduce)return;intro.animate([{transform:'translate(0,0)'},{t
 let orbitOn=false;
 async function playIntro(){try{await playIntro_()}catch(e){console.warn('intro error, skipping',e);endIntro()}}
 async function playIntro_(){const me=++run;const live=()=>me===run;await ready;if(!live())return;
- intro.classList.add('on');intro.style.opacity=1;film.bars();film.velvet($('#intro .vg'));{const m=$('#intro .mv');m.style.animation='none';void m.offsetWidth;m.style.animation=''}home.classList.remove('on','open');camOn=false;
+ intro.classList.add('on');intro.style.opacity=1;film.bars();film.velvet($('#intro .vg'),.07,true,true);{const m=$('#intro .mv');m.style.animation='none';void m.offsetWidth;m.style.animation=''}home.classList.remove('on','open');camOn=false;
  const s1=$('#s1'),w1=$('#w1'),sw=$('#swoosh'),s2=$('#s2'),ic=$('#icard'),s3=$('#s3'),ring=$('#ring'),bm=$('#beam'),bt=$('#bt'),fly=$('#fly'),fs=$('#flyst'),s6=$('#s6'),w6=$('#w6');
  [s1,s2,s3,bm,fly,s6].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=0});[w1,w6,bt].forEach(e=>{e.innerHTML='';e.getAnimations().forEach(a=>a.cancel())});
  const pw=Math.min(W*.5,680),ph=pw*10/16,step=26,R=(pw+28)/(2*Math.tan(step*Math.PI/360));
@@ -963,7 +982,7 @@ async function playIntro_(){const me=++run;const live=()=>me===run;await ready;i
  ring.style.transform=`translateZ(${-R-600}px) rotateY(${step*1.5}deg)`;
  ring.querySelectorAll('img').forEach(im=>{im.decode&&im.decode().catch(()=>{})});
  /* 1: typed on paper: Welcome, erased, then "to my Portfolio" */
- film.pageInto(s1);film.pageInto(s6);w1.classList.remove('long');s1.style.opacity=1;{const p=s1.querySelector('.paper');p&&p.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:4200,easing:'cubic-bezier(.3,0,.6,1)',fill:'forwards'})}await sleep(280);if(!live())return;
+ film.pageInto(s1);w1.classList.remove('long');s1.style.opacity=1;{const p=s1.querySelector('.paper');p&&p.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:4200,easing:'cubic-bezier(.3,0,.6,1)',fill:'forwards'})}await sleep(280);if(!live())return;
  await type(w1,[{t:'Welcome'}],{speed:52,live});await sleep(420);if(!live())return;
  await erase(w1,{live,speed:20});await sleep(160);if(!live())return;w1.classList.add('long');
  const cr=await type(w1,[{t:'to my '},{t:'Portfolio',cls:'or'}],{speed:44,live});if(!live())return;
@@ -1087,10 +1106,10 @@ const film=(()=>{
  function play(c,alive){setup(c);const q=cues();let t0=0;return new Promise(done=>{const f=n=>{if(!alive())return done(false);t0=t0||n;const t=(n-t0)/1000;while(q.length&&q[0][0]<=t)try{q.shift()[1]()}catch(_){}try{draw(Math.min(t,END))}catch(e){console.warn(e);return done(false)}t<END?requestAnimationFrame(f):done(true)};requestAnimationFrame(f)})}
  /* the ground behind the scenes, the wall and the pages: drawn once, then only lights run along the streets */
  const view=c=>{const k=Math.max(c.width/1600,c.height/900);return[k,0,0,k,c.width/2-800*k,c.height/2-450*k]};
- function velvet(c,a=.5,ground=true){const r=c.parentElement.getBoundingClientRect(),q=LITE?.8:1;c.width=Math.max(2,Math.round((c.clientWidth||r.width||innerWidth)*q));c.height=Math.max(2,Math.round((c.clientHeight||r.height||innerHeight)*q));const g=c.getContext('2d'),w=c.width,h=c.height,m=Math.max(w,h);
-  if(ground){let d=g.createRadialGradient(w*.33,h*.3,m*.04,w*.5,h*.5,m*.72);d.addColorStop(0,'#5a2015');d.addColorStop(.5,'#38120c');d.addColorStop(1,'#170705');g.fillStyle=d;g.fillRect(0,0,w,h)}
-  if(M){const e=M.e;g.save();g.setTransform(...view(c));g.beginPath();for(let j=0;j<e.length;j+=4){g.moveTo(e[j],e[j+1]);g.lineTo(e[j+2],e[j+3])}g.globalAlpha=a;g.strokeStyle=CO;g.lineWidth=1.2;g.stroke();g.restore()}
-  if(ground){const d=g.createRadialGradient(w/2,h/2,m*.24,w/2,h/2,m*.62);d.addColorStop(0,'rgba(18,5,3,0)');d.addColorStop(1,'rgba(18,5,3,.66)');g.fillStyle=d;g.fillRect(0,0,w,h)}}
+ function velvet(c,a=.5,ground=true,calm=false){const r=c.parentElement.getBoundingClientRect(),q=LITE?.8:1;c.width=Math.max(2,Math.round((c.clientWidth||r.width||innerWidth)*q));c.height=Math.max(2,Math.round((c.clientHeight||r.height||innerHeight)*q));const g=c.getContext('2d'),w=c.width,h=c.height,m=Math.max(w,h);
+  if(ground){let d=g.createRadialGradient(w*.33,h*.3,m*.04,w*.5,h*.5,m*.72);(calm?['#2b211c','#1a1310','#0c0807']:['#5a2015','#38120c','#170705']).forEach((k,i)=>d.addColorStop(i/2,k));g.fillStyle=d;g.fillRect(0,0,w,h)}
+  if(M&&a>0){const e=M.e;g.save();g.setTransform(...view(c));g.beginPath();for(let j=0;j<e.length;j+=4){g.moveTo(e[j],e[j+1]);g.lineTo(e[j+2],e[j+3])}g.globalAlpha=a;g.strokeStyle=CO;g.lineWidth=1.2;g.stroke();g.restore()}
+  if(ground){const d=g.createRadialGradient(w/2,h/2,m*.24,w/2,h/2,m*.62);d.addColorStop(0,'rgba(18,5,3,0)');d.addColorStop(1,'rgba(6,3,2,.6)');g.fillStyle=d;g.fillRect(0,0,w,h)}}
  let pulseId=0;
  function pulse(c,on,every=7,v=.85){const id=++pulseId;if(!M||reduce)return;const q=LITE?.5:.75;c.width=Math.round(innerWidth*q);c.height=Math.round(innerHeight*q);const g=c.getContext('2d'),e=M.e,d=M.d,V=view(c),t0=performance.now();let odd=0;
   const f=n=>{if(id!==pulseId||!on())return;requestAnimationFrame(f);if(odd^=1)return;const p=((n-t0)/1000%every)/4.6;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);if(p>1)return;const front=1060*Math.pow(p,.9);g.setTransform(...V);g.strokeStyle='#ffdcb8';g.lineWidth=2;g.lineCap='round';
