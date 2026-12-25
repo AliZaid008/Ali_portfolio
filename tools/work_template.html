@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Hamandi | The work, as text</title>
+<meta name="description" content="Seven projects by Ali Hamandi in words: what each one does, how it was built and where it stops working.">
+<link rel="canonical" href="https://alizaid008.github.io/Ali_portfolio/work.html">
+<meta property="og:title" content="Ali Hamandi | The work, as text">
+<meta property="og:description" content="Seven projects in words: what each one does, how it was built and where it stops working.">
+<meta property="og:image" content="https://alizaid008.github.io/Ali_portfolio/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6ecdc">
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-italic.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* the paper room of the film, with the lights on */
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#f6ecdc;color:#2a120b;font:17px/1.65 Geist,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-style:italic;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:#96421c;text-underline-offset:3px}a:hover{color:#2a120b}:focus-visible{outline:2px solid #96421c;outline-offset:3px}
+.top{background:#3a130c;color:#fbf1e4;padding:clamp(40px,8vw,110px) clamp(20px,6vw,96px) clamp(36px,5vw,72px)}
+.top h1{font-size:clamp(56px,11vw,168px);line-height:.98}
+.top div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 72px;margin-top:32px;align-items:end}
+.top p{margin:0;font-size:19px;color:#f0dfcc}.top a{color:#f0b98c}.top .me{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav{position:sticky;top:0;z-index:5;background:#f6ecdc;border-bottom:1px solid #d6bfa4;display:flex;gap:26px;overflow-x:auto;padding:0 clamp(20px,6vw,96px);scrollbar-width:none}
+nav a{padding:16px 0;white-space:nowrap;text-decoration:none;color:#2a120b}nav a:hover{color:#96421c}
+main{padding:0 clamp(20px,6vw,96px)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 72px;padding:72px 0;border-bottom:1px solid #d6bfa4}
+article:last-child{border:0}article header{grid-column:1/-1}article h2{font-size:clamp(42px,6.4vw,92px);line-height:1.04}
+.when{margin:0 0 6px;color:#7b4a34}article>img{width:100%;height:auto;border-radius:4px;position:sticky;top:84px}
+.lead{margin:0;font-size:20px;line-height:1.55}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d6bfa4}
+.facts li{padding:12px 18px 12px 0;border-bottom:1px solid #d6bfa4}.facts b{display:block;font:italic 500 32px/1.15 "Bodoni Moda",serif;color:#96421c}
+h3{font-size:32px;margin:40px 0 8px}dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr)}dt,dd{margin:0;padding:12px 0;border-top:1px solid #d6bfa4}dt{font-weight:600;padding-right:14px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:36px}h4{margin:0 0 6px;font-size:17px}.parts ul{padding-left:18px;margin:0}.parts p{margin:0}
+.tools{margin:28px 0 0;color:#7b4a34}.go{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0 0;font-weight:600}
+@media(max-width:900px){.top div,article{grid-template-columns:minmax(0,1fr)}article>img{position:static}article{padding:52px 0}.parts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dt{padding-bottom:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}.top{background:none;color:#000}.top p,.top a{color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Ali Hamandi</h1><div><p>{{about}}</p><p class="me"><a href="./">The full film</a><a href="Ali_Zaid_Hamandi_CV.pdf">CV</a><a href="https://github.com/AliZaid008">GitHub</a><a href="https://www.linkedin.com/in/ali-hamandi-9a1079392">LinkedIn</a><a href="mailto:alizaid2008c@gmail.com">alizaid2008c@gmail.com</a></p></div></header>
+<nav aria-label="Projects">{{menu}}</nav>
+<main>
+{{articles}}
+</main>
+</body>
+</html>

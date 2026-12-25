@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Hamandi | The work, as text</title>
+<meta name="description" content="Seven projects by Ali Hamandi in words: what each one does, how it was built and where it stops working.">
+<link rel="canonical" href="https://alizaid008.github.io/Ali_portfolio/work.html">
+<meta property="og:title" content="Ali Hamandi | The work, as text">
+<meta property="og:description" content="Seven projects in words: what each one does, how it was built and where it stops working.">
+<meta property="og:image" content="https://alizaid008.github.io/Ali_portfolio/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6ecdc">
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-italic.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* the paper room of the film, with the lights on */
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#f6ecdc;color:#2a120b;font:17px/1.65 Geist,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-style:italic;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:#96421c;text-underline-offset:3px}a:hover{color:#2a120b}:focus-visible{outline:2px solid #96421c;outline-offset:3px}
+.top{background:#3a130c;color:#fbf1e4;padding:clamp(40px,8vw,110px) clamp(20px,6vw,96px) clamp(36px,5vw,72px)}
+.top h1{font-size:clamp(56px,11vw,168px);line-height:.98}
+.top div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 72px;margin-top:32px;align-items:end}
+.top p{margin:0;font-size:19px;color:#f0dfcc}.top a{color:#f0b98c}.top .me{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav{position:sticky;top:0;z-index:5;background:#f6ecdc;border-bottom:1px solid #d6bfa4;display:flex;gap:26px;overflow-x:auto;padding:0 clamp(20px,6vw,96px);scrollbar-width:none}
+nav a{padding:16px 0;white-space:nowrap;text-decoration:none;color:#2a120b}nav a:hover{color:#96421c}
+main{padding:0 clamp(20px,6vw,96px)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 72px;padding:72px 0;border-bottom:1px solid #d6bfa4}
+article:last-child{border:0}article header{grid-column:1/-1}article h2{font-size:clamp(42px,6.4vw,92px);line-height:1.04}
+.when{margin:0 0 6px;color:#7b4a34}article>img{width:100%;height:auto;border-radius:4px;position:sticky;top:84px}
+.lead{margin:0;font-size:20px;line-height:1.55}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d6bfa4}
+.facts li{padding:12px 18px 12px 0;border-bottom:1px solid #d6bfa4}.facts b{display:block;font:italic 500 32px/1.15 "Bodoni Moda",serif;color:#96421c}
+h3{font-size:32px;margin:40px 0 8px}dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr)}dt,dd{margin:0;padding:12px 0;border-top:1px solid #d6bfa4}dt{font-weight:600;padding-right:14px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:36px}h4{margin:0 0 6px;font-size:17px}.parts ul{padding-left:18px;margin:0}.parts p{margin:0}
+.tools{margin:28px 0 0;color:#7b4a34}.go{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0 0;font-weight:600}
+@media(max-width:900px){.top div,article{grid-template-columns:minmax(0,1fr)}article>img{position:static}article{padding:52px 0}.parts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dt{padding-bottom:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}.top{background:none;color:#000}.top p,.top a{color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Ali Hamandi</h1><div><p>I study at the College of Artificial Intelligence, University of Baghdad, in the Big Data Department. Environmental problems in Iraq are a focus of mine, which is where Green Code and Living Building came from. I lead teams, and I like building the whole thing myself: the design, the code and the presentation.</p><p class="me"><a href="./">The full film</a><a href="Ali_Zaid_Hamandi_CV.pdf">CV</a><a href="https://github.com/AliZaid008">GitHub</a><a href="https://www.linkedin.com/in/ali-hamandi-9a1079392">LinkedIn</a><a href="mailto:alizaid2008c@gmail.com">alizaid2008c@gmail.com</a></p></div></header>
+<nav aria-label="Projects"><a href="#pulse">Wikipedia Pulse</a><a href="#route">Baghdad Route Finder</a><a href="#fixtrack">FixTrack</a><a href="#fraud">Raqib</a><a href="#living">Living Building</a><a href="#twin">Baghdad Digital Twin</a><a href="#green">Green Code</a></nav>
+<main>
+<article id="pulse">
+<header><p class="when">Personal project, December 2026</p><h2>Wikipedia Pulse</h2></header>
+<img src="img/film_pulse.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">What the world is reading right now, in eight languages. A pipeline I built collects Wikipedia’s public pageview data every hour, filters out bots, finds sudden spikes and stories that cross languages, forecasts next week’s readers, and feeds a live dashboard that runs a real SQL database inside the browser.</p>
+<ul class="facts"><li><b>8</b> Wikipedias, updated every hour</li><li><b>2.8M</b> rows of daily top-1000 lists, a full year</li><li><b>47%</b> forecast error, against 51% for “same as yesterday”</li><li><b>$0</b> to run: GitHub Actions and Pages</li></ul>
+<h3>How it holds up</h3><dl><dt>The limit</dt><dd>The free daily lists show only each language’s top 1,000 pages. When a page is missing from a day, nobody knows its real number.</dd><dt>The choice</dt><dd>I count a missing page as if it had as many readers as page number 1,000. That can only make a jump look smaller, so every “times its usual” on the site is a minimum.</dd><dt>When it goes wrong</dt><dd>Bots try to look popular. People read Wikipedia on their phones 40 to 80 percent of the time, so a busy page with almost no phone readers is treated as a robot and removed.</dd><dt>The result</dt><dd>No server and no bill. The data is replaced on every run, so the repository doesn’t grow by gigabytes a year.</dd></dl>
+<div class="parts"><div><h4>The pipeline</h4><ul><li>Hourly raw files, millions of rows, read with DuckDB</li><li>Bots caught by their missing phone readers</li><li>Titles matched to English through Wikipedia’s language links</li></ul></div><div><h4>The analysis</h4><ul><li>Spikes against each page’s usual level</li><li>Stories: one topic jumping in several languages at once</li><li>A gradient-boosting forecast, tested on days it never saw</li></ul></div><div><h4>The dashboard</h4><ul><li>Six views: now, spikes, compare, forecast, languages, SQL</li><li>Every chart is a SQL query running in your browser</li><li>A typed intro, dark mode, works on phones</li></ul></div></div>
+<p class="tools">Built with Python, SQL, DuckDB, pandas, scikit-learn, D3, GitHub Actions, Parquet.</p>
+<p class="go"><a href="https://alizaid008.github.io/wikipedia-pulse/">Open the live site</a> <a href="https://github.com/AliZaid008/wikipedia-pulse">Code on GitHub</a></p></div>
+</article>
+<article id="route">
+<header><p class="when">Data Structures course and research, December 2026</p><h2>Baghdad Route Finder</h2></header>
+<img src="img/film_route.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">The real streets of the whole city of Baghdad as a graph. Pick two places, or search 2,652 hospitals, schools and police stations, and watch six algorithms I wrote by hand race to find the fastest route, respecting every one-way street. Then I turned it into a research study on re-routing when roads close.</p>
+<ul class="facts"><li><b>87,352</b> junctions in the graph</li><li><b>237,196</b> road segments, one-way streets kept</li><li><b>6</b> algorithms, written by hand</li><li><b>2.64 ms</b> median route in the study, Bidirectional Dijkstra</li></ul>
+<h3>How it holds up</h3><dl><dt>The limit</dt><dd>The whole city is 87,352 junctions. Kept as a full table it would need 7.6 billion cells, so the map is stored as lists of neighbours, about 32,000 times smaller.</dd><dt>The choice</dt><dd>When a road closes, check first whether it can change the current route, and search again only if it can.</dd><dt>When it goes wrong</dt><dd>Dijkstra gives wrong answers when a road has a negative cost, so the app hands those cases to Bellman-Ford by itself.</dd><dt>The result</dt><dd>Ten closures in a row took 5.61 ms at the median, against 23.64 ms when searching again every time. The route was still the best one in every case.</dd></dl>
+<div class="parts"><div><h4>Route, compare, meet up</h4><ul><li>A to B with a live search animation and a car that drives it</li><li>All six algorithms side by side, and a lab that replays them step by step</li><li>The fairest meeting point for up to five friends</li></ul></div><div><h4>Six algorithms</h4><ul><li>A*, Dijkstra and Bidirectional Dijkstra on min-heaps</li><li>Bellman-Ford, used automatically for negative weights</li><li>BFS and DFS, to show why weights matter</li></ul></div><div><h4>A research study</h4><ul><li>Reuse-first re-routing: re-plan only when a closure can change the route</li><li>About four times faster than recomputing over 10 closures</li><li>1,000 queries per network, paired statistical tests</li></ul></div></div>
+<p class="tools">Built with Python, Flask, Leaflet, OpenStreetMap, osmnx, Graphs, Arabic and English.</p>
+<p class="go"><a href="https://alizaid008.github.io/Baghdad-Route-Finder/">Open the live app</a> <a href="https://github.com/AliZaid008/Baghdad-Route-Finder">Code and research on GitHub</a></p></div>
+</article>
+<article id="fixtrack">
+<header><p class="when">Database Systems course, December 2026</p><h2>FixTrack</h2></header>
+<img src="img/film_fixtrack.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">A repair shop database you can walk through. Every ticket is a device on a 3D workshop floor. Drag it to the next station and the database writes the history, starts the warranty, takes parts off the shelf and picks the cheapest supplier for the next order.</p>
+<ul class="facts"><li><b>14</b> tables, joined by 17 foreign keys</li><li><b>5</b> triggers that enforce the shop’s rules</li><li><b>8</b> views behind the charts and warnings</li><li><b>2,700+</b> rows of made-up sample data</li></ul>
+<h3>How it holds up</h3><dl><dt>The limit</dt><dd>Shop rules break when they live in the page, because anyone who reaches the data another way skips them.</dd><dt>The choice</dt><dd>The rules are triggers inside the database. The dashboard, the workshop floor and the SQL window all have to obey the same ones.</dd><dt>When it goes wrong</dt><dd>Ask for more parts than the shelf holds and the database refuses the change before anything is saved.</dd><dt>The result</dt><dd>The same tables and rules run on MySQL with Flask, and on SQLite inside your browser with no server. SQLite has no stored procedures, so there JavaScript runs those steps.</dd></dl>
+<div class="parts"><div><h4>Rules live in the database</h4><ul><li>No repair can use more parts than there are</li><li>Delivery opens a 90-day warranty</li><li>Low stock suggests its own order</li></ul></div><div><h4>Two ways to run it</h4><ul><li>Flask and MySQL on a computer</li><li>The same schema in SQLite, inside the browser</li></ul></div><div><h4>Ask it yourself</h4><ul><li>Press a table to see its rows</li><li>Write SQL on the live site</li></ul></div></div>
+<p class="tools">Built with MySQL, Triggers, Stored procedures, Python, Flask, SQLite in WebAssembly, three.js.</p>
+<p class="go"><a href="https://alizaid008.github.io/fixtrack/">Open the live shop</a> <a href="https://github.com/AliZaid008/fixtrack">Code on GitHub</a></p></div>
+</article>
+<article id="fraud">
+<header><p class="when">FinTech Fraud Detection Hackathon, College of Artificial Intelligence, University of Baghdad, December 9, 2026</p><h2>Raqib</h2></header>
+<img src="img/film_fraud.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">I led our team. The task was to catch fraudulent payments in a small, imbalanced and deliberately messy dataset of Iraqi card, wallet and hawala transactions. We cleaned it, trained a model that caught every fraud with no false alarms, and built a web app around it that checks one transaction or a whole Excel file, shows why it was flagged, and runs entirely in the browser. We finished first of 12 teams, with 114 out of 100.</p>
+<ul class="facts"><li><b>114</b> out of 100: full marks on model and cleaning, plus the interface bonus</li><li><b>1.000</b> F1 score, cross-validated 25 times</li><li><b>0</b> fraud missed, 0 false alarms</li><li><b>5,000</b> new synthetic payments in the stress test, still 100% right</li></ul>
+<h3>How it holds up</h3><dl><dt>The limit</dt><dd>Only 600 clean payments, 90 of them fraud, with 7 cities written 27 ways and amounts like 999,999,999 dinars.</dd><dt>The choice</dt><dd>Gaps are filled inside each training round, so the test never leaks into the training. A “this was missing” flag stays, and it catches a fraud that a simpler model misses.</dd><dt>When it goes wrong</dt><dd>I disguised half the warning signs on purpose. It then caught 61.6% of the fraud, and still never accused an honest payment.</dd><dt>The result</dt><dd>The perfect score belongs to this dataset, where fraud is easy to tell apart. Real payments would be harder, and the stress test shows where it starts to fail.</dd></dl>
+<div class="parts"><div><h4>The data</h4><ul><li>27 ways of writing 7 cities, Arabic included, unified</li><li>Placeholders like 999,999,999 IQD and 25,000 km caught by fixed rules</li><li>Gaps filled inside the pipeline, with a flag that they were missing</li></ul></div><div><h4>The model</h4><ul><li>Six models compared, balanced weights against SMOTE</li><li>A 400-tree Random Forest won, picked by repeated cross-validation</li><li>Stress-tested on synthetic data: messy files, disguised fraud, rarer fraud</li></ul></div><div><h4>The app</h4><ul><li>The trained forest rebuilt in JavaScript, identical to Python</li><li>Risk radar, live charts and rejected impossible values</li><li>Works on phones, hosted free on GitHub Pages</li></ul></div></div>
+<p class="tools">Built with Python, scikit-learn, pandas, Random Forest, JavaScript, SheetJS, GitHub Pages.</p>
+<p class="go"><a href="https://alizaid008.github.io/hackathon/">Open the live app</a> <a href="https://alizaid008.github.io/hackathon/stress-test.html">The stress test</a> <a href="https://github.com/AliZaid008/hackathon">Code on GitHub</a></p></div>
+</article>
+<article id="living">
+<header><p class="when">“Our Future is Green” competition, November 2026</p><h2>Living Building</h2></header>
+<img src="img/film_living.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">My college’s floor in 3D, with the day passing over it. After hours everyone goes home and the rooms with unclaimed energy ideas stay lit. A student reserves the idea and the light goes out. When the project is done, a plant grows in the room.</p>
+
+
+<div class="parts"><div><h4>From problem to project</h4><p>One sentence becomes a card with a method, the data to collect and a number to measure.</p></div><div><h4>Three roles, two languages</h4><p>Student, supervisor and dean, in Arabic and English.</p></div><div><h4>AI with a fallback</h4><p>The key stays on the server, and keyword sorting takes over if the AI is unreachable.</p></div></div>
+<p class="tools">Built with three.js, JavaScript, Groq, Vercel, Supabase.</p>
+<p class="go"><a href="https://alizaid008.github.io/Green-college/">Open the live site</a> <a href="https://github.com/AliZaid008/Green-college">Code on GitHub</a></p></div>
+</article>
+<article id="twin">
+<header><p class="when">College of AI project exhibition, University of Baghdad, December 2026</p><h2>Baghdad Digital Twin</h2></header>
+<img src="img/film_twin.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">A living 3D copy of Al-Karrada, Al-Jadriyah and the University of Baghdad campus. Pick a day, change the city by planting trees or cooling roofs, and watch heat, traffic, electricity and air respond hour by hour, all checked against real 2025 data. A team project with Hassan Saeed Mohammed Hussain and Ahmed Haider Kadhim, supervised by Dr. Jalal Sadoon.</p>
+<ul class="facts"><li><b>15,489</b> buildings in the two districts</li><li><b>8,760</b> hours of real 2025 weather</li><li><b>r = 0.78</b> match with satellite heat, 176 zones</li><li><b>1.1 ms</b> per full simulation, in the browser</li></ul>
+
+<div class="parts"><div><h4>Ask “what if”</h4><ul><li>Heatwave, rush hour, Friday, car-free and more</li><li>Trees and white roofs: −0.9 °C and −4 MW on the hottest day</li><li>Save scenarios and compare them side by side</li></ul></div><div><h4>Real data underneath</h4><ul><li>Buildings from OpenStreetMap, Microsoft and Overture</li><li>Landsat heat, Sentinel-2 vegetation, WorldPop residents</li><li>ERA5 weather and CAMS air quality for all of 2025</li></ul></div><div><h4>A campus, building by building</h4><ul><li>595 University of Baghdad buildings and 1,167 trees</li><li>The 82.7 m Presidency Tower from 18 mapped parts</li><li>An AI forecast of tomorrow’s Baghdad heat</li></ul></div></div>
+<p class="tools">Built with Python, scikit-learn, 3D web graphics, Landsat, Sentinel-2, OpenStreetMap, ERA5, GitHub Pages.</p>
+<p class="go"><a href="https://alizaid008.github.io/baghdad-digital-twin/">Open the live twin</a> <a href="https://github.com/AliZaid008/baghdad-digital-twin">Code on GitHub</a></p></div>
+</article>
+<article id="green">
+<header><p class="when">Green Code Hackathon, Baghdad, October 9, 10 and 17, 2026</p><h2>Green Code</h2></header>
+<img src="img/film_green.jpg" alt="" width="1200" height="750" loading="lazy">
+<div class="body"><p class="lead">I led The Logitro, a team of four. Our starting idea was a platform that collects sources about pollution. I developed the concept from there and built the project myself: the design and all of the code, including the reports, news, removed-pollution and suggested-solutions sections. I prepared the presentation, presented it at the hackathon, and I maintain the codebase.</p>
+<ul class="facts"><li><b>1st</b> out of every team</li><li><b>84</b> documented sites</li><li><b>18</b> governorates covered</li><li><b>4</b> sites cleaned up so far</li></ul>
+
+<div class="parts"><div><h4>For citizens</h4><ul><li>Report pollution with photos and location</li><li>“Around me” finds the nearest sites</li><li>Confirm sites others reported</li></ul></div><div><h4>For the team</h4><ul><li>Every report reviewed before it goes live</li><li>Audit log and CSV export</li><li>Email and WhatsApp alerts</li></ul></div><div><h4>Built to last</h4><ul><li>Ranks from Newcomer to Green Ambassador</li><li>Arabic and English, installs on phones</li><li>Node and SQLite or Supabase, tested API</li></ul></div></div>
+<p class="tools">Built with .</p>
+<p class="go"><a href="https://alizaid008.github.io/Green-Code/">Open the live site</a> <a href="https://github.com/AliZaid008/Green-Code">Code on GitHub</a></p></div>
+</article>
+</main>
+</body>
+</html>
